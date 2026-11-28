@@ -65,6 +65,14 @@ Mahasiswa **Sains Data** di **Institut Teknologi Sains Bandung** dengan rasa ing
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
+<div style="text-align:center; margin:20px 0;">
+<img class="zoom-img"
+     src="../images/poster/P01.png"
+     alt="Poster Praktikum P01: Konsep Dasar Statistika dan Data"
+     style="width:70%;max-width:100%;height:auto;border:3px solid #F5C2C2;border-radius:14px;box-shadow:0 10px 24px rgba(110,16,16,.22);" />
+<p style="font-size:13px;color:#8A6464;margin-top:8px;">Poster Praktikum P01: Konsep Dasar Statistika dan Data</p>
+</div>
+
 ## Pendahuluan
 
 **Program Studi**: Data Science **Konteks Sesi:** Pertemuan 1 – Konsep Dasar Statistika dan Data

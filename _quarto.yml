@@ -2,6 +2,7 @@ project:
   type: book
   output-dir: docs
   resources:
+    - images/
     - .nojekyll
     - images/author/Bayu.jpg
     - epub-reader.html
@@ -18,14 +19,15 @@ book:
   repo-actions: [edit, issue]
   sidebar:
     tools:
-      - icon: file-pdf
-        href: Quarto-Template.pdf
-        text: Pratinjau PDF
-        aria-label: Pratinjau PDF
-      - icon: journal
-        href: epub-reader.html
-        text: Pratinjau EPUB
-        aria-label: Pratinjau EPUB
+       - icon: linkedin
+         href: https://www.linkedin.com/in/USERNAME-KAMU
+         text: LinkedIn
+       - icon: envelope
+         href: mailto:EMAIL-KAMU@gmail.com
+         text: Gmail
+       - icon: rpubs          # ikon penampung, akan diganti CSS
+         href: https://rpubs.com/USERNAME-KAMU
+         text: RPubs
   chapters:
     - index.qmd
     - chapters/P01.qmd

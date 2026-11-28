@@ -10,7 +10,7 @@ Puji syukur ke hadirat Tuhan Yang Maha Esa atas selesainya eBook **"Praktikum In
 
 Statistika kerap dianggap sebagai deretan rumus yang sulit dihafal. Padahal, pada intinya statistika adalah cara berpikir untuk menarik kesimpulan dari data yang terbatas. Karena itu, setiap pembahasan dalam buku ini dipadukan dengan kode R, simulasi, grafik, dan kasus nyata, sehingga pembaca dapat menyaksikan sendiri bagaimana sebuah konsep bekerja, bukan sekadar menerimanya.
 
-Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik `[@efron1993]`, yaitu kunci entri yang tersimpan di `referensi/referensi.bib`. Setelah dirender, kutipan tersebut akan tampil seperti ini [@efron1993].
+Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik [@efron1993], yaitu kunci entri yang tersimpan di `referensi/referensi.bib`.
 
 Alur belajarnya disusun dari yang paling mendasar menuju yang lebih lanjut. Pembaca memulai dari jenis data dan cara menyajikannya, lalu melangkah ke ukuran pemusatan dan persebaran, distribusi sampling beserta teorema limit pusat, estimasi dan interval kepercayaan, hingga berakhir pada uji hipotesis. Di setiap bab tersedia latihan mandiri, rangkuman kesalahan yang sering terjadi, daftar fungsi R, dan glosarium istilah.
 
@@ -33,13 +33,36 @@ Program Studi Data Science, ITSB\
 
 **[Bayu Fachri](https://www.linkedin.com/in/bayu-fachri-838b802ba/)** Mahasiswa **Sains Data** di **Institut Teknologi Sains Bandung** dengan rasa ingin tahu yang tinggi dan semangat untuk terus berkembang. Tertarik pada teknologi, data, dan berbagai hal baru. Percaya bahwa setiap proses adalah bagian dari perjalanan untuk menjadi versi terbaik dari diri sendiri.
 
+<div style="clear:both; height:1.2rem;"></div>
+
 ## Ucapan Terima Kasih 
 
-Terwujudnya Template eBook ini tidak lepas dari bantuan dan dukungan banyak pihak. Dengan penuh rasa syukur, saya menyampaikan terima kasih kepada:
+Terwujudnya Template eBook ini tidak lepas dari bantuan, dukungan, dan doa banyak pihak. Dengan penuh rasa syukur, saya menyampaikan terima kasih yang sebesar-besarnya kepada:
 
-* **Keluarga**, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah.
+* **Keluarga**, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah. Doa, kesabaran, dan kepercayaan yang diberikan menjadi kekuatan terbesar bagi saya.
+
+* **Dosen pengampu, Bapak Bakti Siregar, M.Sc., CDS**, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah *Introduction to Statistics*. Berikut profil singkat beliau:
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:212px; margin:14px 28px 14px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:200px; height:200px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Bakti.png"
+     alt="Bakti Siregar, M.Sc., CDS"
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:20px;">Foto Bakti Siregar, M.Sc.</p>
+</div>
+
+[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/) bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau meraih gelar Magister dari Departemen Matematika Terapan (*Applied Mathematics*) National Sun Yat Sen University, Taiwan. Selain mengajar, beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di PT. Green City Traffic. Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) *Big Data Analytics*, *Machine Learning*, Optimisasi, dan Analisis *Time Series* di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir menggunakan *tools* Big Data seperti Spark dan Hadoop. Beberapa *project* beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs) dan [Github](https://github.com/pakardata1), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code).
+
+:::
+
 * **Rekan-rekan dan Kolaborator**, yang telah berbagi masukan, saran, serta kritik membangun.
-* **Institusi dan Organisasi**, terutama **[ITSB](https://itsb.ac.id/)** , yang telah menyediakan sumber daya dan fasilitas selama proses penelitian dan penulisan berlangsung.
+
+* **Institusi dan Organisasi**, terutama **[ITSB](https://itsb.ac.id/)**, yang telah menyediakan sumber daya dan fasilitas selama proses penelitian dan penulisan berlangsung.
 
 Semoga Template eBook ini dapat menjadi rujukan yang berguna serta menghadirkan inspirasi dan wawasan baru bagi para pembaca. Harapan saya, eBook ini dapat memenuhi kebutuhan pembaca, dan semoga ilmu yang dibagikan membawa manfaat bagi semua.
 

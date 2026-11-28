@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Bayu Fachri (52260027)">
-<meta name="dcterms.date" content="2026-11-26">
+<meta name="dcterms.date" content="2026-11-29">
 <meta name="description" content="Deskripsi Singkat">
 
 <title>Introduction to Statistics (SDT-11012)</title>
@@ -111,8 +111,9 @@ ul.task-list li input[type="checkbox"] {
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introduction to Statistics (SDT-11012)</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="./Quarto-Template.pdf" title="Pratinjau PDF" class="quarto-navigation-tool px-1" aria-label="Pratinjau PDF"><i class="bi bi-file-pdf"></i></a>
-    <a href="./epub-reader.html" title="Pratinjau EPUB" class="quarto-navigation-tool px-1" aria-label="Pratinjau EPUB"><i class="bi bi-journal"></i></a>
+    <a href="https://www.linkedin.com/in/USERNAME-KAMU" title="LinkedIn" class="quarto-navigation-tool px-1" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+    <a href="mailto:EMAIL-KAMU@gmail.com" title="Gmail" class="quarto-navigation-tool px-1" aria-label="Gmail"><i class="bi bi-envelope"></i></a>
+    <a href="https://rpubs.com/USERNAME-KAMU" title="RPubs" class="quarto-navigation-tool px-1" aria-label="RPubs"><i class="bi bi-rpubs"></i></a>
     <a href="https://github.com/pakardata1/ebook-template-quarto.git" title="Kode Sumber" class="quarto-navigation-tool px-1" aria-label="Kode Sumber"><i class="bi bi-github"></i></a>
 </div>
     </div>
@@ -266,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Diterbitkan</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">26 November 2026</p>
+      <p class="date">29 November 2026</p>
     </div>
   </div>
   
@@ -283,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="unnumbered">Kata Pengantar</h1><p><img src="images/Cover.png" title="Introduction to Statistics (SDT-11012)" class="quarto-cover-image nolightbox img-fluid"></p>
 <p>Puji syukur ke hadirat Tuhan Yang Maha Esa atas selesainya eBook <strong>“Praktikum Introduction to Statistics”</strong> ini. Buku ini ditulis untuk menemani mahasiswa Data Science, dan siapa pun yang ingin belajar statistika, agar tidak hanya memahami konsepnya tetapi juga terbiasa mengolah data dengan bahasa R.</p>
 <p>Statistika kerap dianggap sebagai deretan rumus yang sulit dihafal. Padahal, pada intinya statistika adalah cara berpikir untuk menarik kesimpulan dari data yang terbatas. Karena itu, setiap pembahasan dalam buku ini dipadukan dengan kode R, simulasi, grafik, dan kasus nyata, sehingga pembaca dapat menyaksikan sendiri bagaimana sebuah konsep bekerja, bukan sekadar menerimanya.</p>
-<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <code>[@efron1993]</code>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>. Setelah dirender, kutipan tersebut akan tampil seperti ini <span class="citation" data-cites="efron1993"><a href="references/referensi.html#ref-efron1993" role="doc-biblioref"><strong>efron1993?</strong></a></span>.</p>
+<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <span class="citation" data-cites="efron1993"><a href="references/referensi.html#ref-efron1993" role="doc-biblioref"><strong>efron1993?</strong></a></span>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>.</p>
 <p>Alur belajarnya disusun dari yang paling mendasar menuju yang lebih lanjut. Pembaca memulai dari jenis data dan cara menyajikannya, lalu melangkah ke ukuran pemusatan dan persebaran, distribusi sampling beserta teorema limit pusat, estimasi dan interval kepercayaan, hingga berakhir pada uji hipotesis. Di setiap bab tersedia latihan mandiri, rangkuman kesalahan yang sering terjadi, daftar fungsi R, dan glosarium istilah.</p>
 <p>Tidak diperlukan bekal khusus untuk memulai. Pembaca yang baru mengenal statistika inferensial maupun Quarto tetap dapat mengikutinya langkah demi langkah, sebab semua contoh dirancang agar hasilnya dapat direproduksi dan diperiksa kembali oleh siapa saja.</p>
 <p>Harapan saya, buku ini membantu menumbuhkan kepekaan terhadap data, kebiasaan berpikir kritis, dan cara menulis laporan analisis yang rapi. Saya juga mengajak pembaca untuk mencoba sendiri: ubah nilai <code>set.seed</code>, ganti ukuran sampel, lalu perhatikan apa yang berubah pada hasilnya.</p>
@@ -301,14 +302,31 @@ Program Studi Data Science, ITSB<br>
 </figure>
 </div>
 <p><strong><a href="https://www.linkedin.com/in/bayu-fachri-838b802ba/">Bayu Fachri</a></strong> Mahasiswa <strong>Sains Data</strong> di <strong>Institut Teknologi Sains Bandung</strong> dengan rasa ingin tahu yang tinggi dan semangat untuk terus berkembang. Tertarik pada teknologi, data, dan berbagai hal baru. Percaya bahwa setiap proses adalah bagian dari perjalanan untuk menjadi versi terbaik dari diri sendiri.</p>
+<div style="clear:both; height:1.2rem;">
+
+</div>
 </section>
 <section id="ucapan-terima-kasih" class="level2">
 <h2 class="anchored" data-anchor-id="ucapan-terima-kasih">Ucapan Terima Kasih</h2>
-<p>Terwujudnya Template eBook ini tidak lepas dari bantuan dan dukungan banyak pihak. Dengan penuh rasa syukur, saya menyampaikan terima kasih kepada:</p>
+<p>Terwujudnya Template eBook ini tidak lepas dari bantuan, dukungan, dan doa banyak pihak. Dengan penuh rasa syukur, saya menyampaikan terima kasih yang sebesar-besarnya kepada:</p>
 <ul>
-<li><strong>Keluarga</strong>, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah.</li>
-<li><strong>Rekan-rekan dan Kolaborator</strong>, yang telah berbagi masukan, saran, serta kritik membangun.</li>
-<li><strong>Institusi dan Organisasi</strong>, terutama <strong><a href="https://itsb.ac.id/">ITSB</a></strong> , yang telah menyediakan sumber daya dan fasilitas selama proses penelitian dan penulisan berlangsung.</li>
+<li><p><strong>Keluarga</strong>, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah. Doa, kesabaran, dan kepercayaan yang diberikan menjadi kekuatan terbesar bagi saya.</p></li>
+<li><p><strong>Dosen pengampu, Bapak Bakti Siregar, M.Sc., CDS</strong>, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah <em>Introduction to Statistics</em>. Berikut profil singkat beliau:</p></li>
+</ul>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:212px; margin:14px 28px 14px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:200px; height:200px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Bakti.png" alt="Bakti Siregar, M.Sc., CDS" style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:20px;">
+Foto Bakti Siregar, M.Sc.
+</p>
+</div>
+<p><a href="https://www.linkedin.com/in/dsciencelabs/">Bakti Siregar, M.Sc., CDS</a> bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau meraih gelar Magister dari Departemen Matematika Terapan (<em>Applied Mathematics</em>) National Sun Yat Sen University, Taiwan. Selain mengajar, beliau juga pernah bekerja sebagai <strong>Data Scientist Freelance</strong> di perusahaan-perusahaan ternama seperti <a href="https://www.jne.co.id/id/beranda">JNE</a>, <a href="https://www.samoragroup.co.id/home/en">Samora Group</a>, <a href="https://www.pertamina.com/">Pertamina</a>, dan saat ini masih aktif sebagai <strong>Data Scientist Freelance</strong> di PT. Green City Traffic. Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) <em>Big Data Analytics</em>, <em>Machine Learning</em>, Optimisasi, dan Analisis <em>Time Series</em> di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir menggunakan <em>tools</em> Big Data seperti Spark dan Hadoop. Beberapa <em>project</em> beliau dapat dilihat di link berikut: <a href="https://rpubs.com/dsciencelabs">Rpubs</a> dan <a href="https://github.com/pakardata1">Github</a>, <a href="https://dsciencelabs.github.io/web/index.html">Website</a>, dan <a href="https://www.kaggle.com/baktisiregar/code">Kaggle</a>.</p>
+</div>
+<ul>
+<li><p><strong>Rekan-rekan dan Kolaborator</strong>, yang telah berbagi masukan, saran, serta kritik membangun.</p></li>
+<li><p><strong>Institusi dan Organisasi</strong>, terutama <strong><a href="https://itsb.ac.id/">ITSB</a></strong>, yang telah menyediakan sumber daya dan fasilitas selama proses penelitian dan penulisan berlangsung.</p></li>
 </ul>
 <p>Semoga Template eBook ini dapat menjadi rujukan yang berguna serta menghadirkan inspirasi dan wawasan baru bagi para pembaca. Harapan saya, eBook ini dapat memenuhi kebutuhan pembaca, dan semoga ilmu yang dibagikan membawa manfaat bagi semua.</p>
 </section>
