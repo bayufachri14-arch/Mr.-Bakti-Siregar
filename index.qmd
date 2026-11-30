@@ -41,7 +41,7 @@ Terwujudnya Template eBook ini tidak lepas dari bantuan, dukungan, dan doa banya
 
 * **Keluarga**, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah. Doa, kesabaran, dan kepercayaan yang diberikan menjadi kekuatan terbesar bagi saya.
 
-* **Dosen pengampu, Bapak Bakti Siregar, M.Sc., CDS**, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah *Introduction to Statistics*. Berikut profil singkat beliau:
+* **Dosen pengampu, Mr. Bakti Siregar, M.Sc., CDS**, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah *Introduction to Statistics*. Berikut profil singkat beliau:
 
 ::: {style="display:flow-root; margin:14px 0 18px 0;"}
 
@@ -57,6 +57,93 @@ Terwujudnya Template eBook ini tidak lepas dari bantuan, dukungan, dan doa banya
 </div>
 
 [Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/) bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau meraih gelar Magister dari Departemen Matematika Terapan (*Applied Mathematics*) National Sun Yat Sen University, Taiwan. Selain mengajar, beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di PT. Green City Traffic. Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) *Big Data Analytics*, *Machine Learning*, Optimisasi, dan Analisis *Time Series* di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir menggunakan *tools* Big Data seperti Spark dan Hadoop. Beberapa *project* beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs) dan [Github](https://github.com/pakardata1), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code).
+
+:::
+
+* **Pimpinan Program Studi dan seluruh dosen Program Studi Sains Data ITSB**, yang telah menciptakan lingkungan belajar yang mendukung, serta membekali saya dengan fondasi ilmu yang menunjang penulisan eBook ini. Berikut profil singkat beliau-beliau:
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Andi.png"
+     alt="Dr. Andi Pujo Rahadi, S.T., M.Sc."
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">Foto Dr. Andi Pujo Rahadi, S.T., M.Sc.</p>
+</div>
+
+**[Dr. Andi Pujo Rahadi, S.T., M.Sc.](https://www.linkedin.com/in/andi-pujo-rahadi-51b2021ab/)** (Ketua Program Studi). Dosen Sains Data ITSB dengan keahlian di bidang *Data Science*, Python, *Machine Learning*, dan *Computer Vision*, yang juga menjabat sebagai IT Manager ITSB. Beliau meraih gelar Sarjana dari Institut Teknologi Pembangunan Surabaya pada 2004 dan gelar Magister dari Universitas Gadjah Mada pada 2016, serta berkiprah sebagai dosen sejak 2016 di kampus swasta maupun negeri. Di luar mengajar, beliau menjabat sebagai Senior Data Scientist di perusahaan *start up* dan konsultan IT nasional, dengan pengalaman proyek seperti model panen, *object detection*, *customer clustering*, dan prediksi *bank churn*. Beliau menguasai berbagai *tools* seperti TensorFlow, PyTorch, OpenCV, pandas, dan AWS SageMaker.
+
+:::
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Monica.png"
+     alt="Monica Mayeni Manurung, M.Kom."
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">Foto Monica Mayeni Manurung, M.Kom.</p>
+</div>
+
+**[Monica Mayeni Manurung, M.Kom.](https://www.linkedin.com/in/monica-mayeni-m/)** (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian dalam analisis/desain sistem dan analisis data. Beliau meraih gelar Sarjana dari Universitas Gunadarma pada 1996 dan gelar Magister dari Universitas Amikom pada 2016, dan saat ini sedang melanjutkan studi di Chung Yuan Christian University. Beliau berdedikasi terhadap kemajuan pendidikan dan ilmu pengetahuan serta pengembangan diri sebagai pendidik, dengan mata kuliah yang diampu antara lain Struktur Data, Basis Data, Analisa Perancangan Sistem, dan Sistem Pendukung Keputusan.
+
+:::
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Faisal.png"
+     alt="Dr. M. Faisal, MBA."
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">Foto Dr. M. Faisal, MBA.</p>
+</div>
+
+**[Dr. M. Faisal, MBA.](https://www.linkedin.com/in/dr-m-faisal-mba-6616ba12/)** (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian di bidang *Human Resources Management*, yang menjabat sebagai Wakil Rektor 2 Bidang Sumberdaya, Kerjasama & Perencanaan ITSB. Beliau meraih gelar Sarjana dari Institut Pertanian Bogor (1993), Magister dari Universitas Indonesia (2005), dan Doktor dari Sekolah Bisnis IPB (2023). Dengan pengalaman lebih dari tiga puluh tahun di bidang Sumber Daya Manusia pada berbagai industri, beliau aktif dalam organisasi seperti APINDO dan Asosiasi Pulp dan Kertas Indonesia, serta telah menerbitkan penelitian di jurnal terindeks Scopus dan menulis beberapa buku.
+
+:::
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Samsul.png"
+     alt="Assoc Prof. Dr. Samsul Arifin, S.Si., M.Sc."
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">Foto Assoc Prof. Dr. Samsul Arifin, S.Si., M.Sc.</p>
+</div>
+
+**[Assoc Prof. Dr. Samsul Arifin, S.Si., M.Sc.](https://www.linkedin.com/in/saf212/)** (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian dalam Sains Data, *Math Education*, *Group & Module Theory*, dan *Math Stat Computation*. Lahir di Kebumen pada 22 Februari 1985, beliau menempuh pendidikan Sarjana dan Magister Matematika di Universitas Gadjah Mada, lalu meraih gelar Doktor Matematika dari Institut Teknologi Bandung pada 2020. Beliau bergabung dengan ITSB pada 2024 dan mengampu berbagai mata kuliah, di antaranya Statistika Dasar, Biostatistika, Kalkulus, Aljabar Linier, dan Metode Numerik. Profil beliau dapat dilihat di [Linktree](https://linktr.ee/Samsul_Arifin_MathStat).
+
+:::
+
+::: {style="display:flow-root; margin:14px 0 18px 0;"}
+
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<img src="images/dosen/Ade.png"
+     alt="Dr. Eng. Ade Kurniawan, S.T., M.Kom."
+     style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;" />
+</div>
+
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">Foto Dr. Eng. Ade Kurniawan, S.T., M.Kom.</p>
+</div>
+
+**[Dr. Eng. Ade Kurniawan, S.T., M.Kom.](https://www.linkedin.com/in/ade-kurniawan-ph-d-91b16473/)** (Dosen Tetap). *Assistant Professor* sekaligus Direktur Sistem Informasi di ITSB. Beliau meraih gelar *Doctor of Engineering* dari Osaka University, Jepang, di bawah bimbingan Profesor Masayuki Murata, dengan penelitian mengenai *network forensics*, *adversarial examples*, dan integritas sensor pada sistem *machine learning*. Keahliannya mencakup keamanan siber, *adversarial machine learning*, *deep learning*, serta *trustworthy* dan *explainable AI*. Selain meneliti dan menerbitkan karya di jurnal serta konferensi internasional, beliau aktif menyelenggarakan pelatihan profesional di bidang kecerdasan buatan, *machine learning*, dan keamanan siber bagi industri dan lembaga pemerintah.
 
 :::
 

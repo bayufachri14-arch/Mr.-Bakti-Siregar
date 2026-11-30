@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Bayu Fachri (52260027)">
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-11-30">
 <meta name="description" content="Deskripsi Singkat">
 
 <title>Introduction to Statistics (SDT-11012)</title>
@@ -267,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Diterbitkan</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">29 November 2026</p>
+      <p class="date">30 November 2026</p>
     </div>
   </div>
   
@@ -284,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="unnumbered">Kata Pengantar</h1><p><img src="images/Cover.png" title="Introduction to Statistics (SDT-11012)" class="quarto-cover-image nolightbox img-fluid"></p>
 <p>Puji syukur ke hadirat Tuhan Yang Maha Esa atas selesainya eBook <strong>“Praktikum Introduction to Statistics”</strong> ini. Buku ini ditulis untuk menemani mahasiswa Data Science, dan siapa pun yang ingin belajar statistika, agar tidak hanya memahami konsepnya tetapi juga terbiasa mengolah data dengan bahasa R.</p>
 <p>Statistika kerap dianggap sebagai deretan rumus yang sulit dihafal. Padahal, pada intinya statistika adalah cara berpikir untuk menarik kesimpulan dari data yang terbatas. Karena itu, setiap pembahasan dalam buku ini dipadukan dengan kode R, simulasi, grafik, dan kasus nyata, sehingga pembaca dapat menyaksikan sendiri bagaimana sebuah konsep bekerja, bukan sekadar menerimanya.</p>
-<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <span class="citation" data-cites="efron1993"><a href="references/referensi.html#ref-efron1993" role="doc-biblioref"><strong>efron1993?</strong></a></span>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>.</p>
+<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <span class="citation" data-cites="efron1993"><a href="#ref-efron1993" role="doc-biblioref"><strong>efron1993?</strong></a></span>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>.</p>
 <p>Alur belajarnya disusun dari yang paling mendasar menuju yang lebih lanjut. Pembaca memulai dari jenis data dan cara menyajikannya, lalu melangkah ke ukuran pemusatan dan persebaran, distribusi sampling beserta teorema limit pusat, estimasi dan interval kepercayaan, hingga berakhir pada uji hipotesis. Di setiap bab tersedia latihan mandiri, rangkuman kesalahan yang sering terjadi, daftar fungsi R, dan glosarium istilah.</p>
 <p>Tidak diperlukan bekal khusus untuk memulai. Pembaca yang baru mengenal statistika inferensial maupun Quarto tetap dapat mengikutinya langkah demi langkah, sebab semua contoh dirancang agar hasilnya dapat direproduksi dan diperiksa kembali oleh siapa saja.</p>
 <p>Harapan saya, buku ini membantu menumbuhkan kepekaan terhadap data, kebiasaan berpikir kritis, dan cara menulis laporan analisis yang rapi. Saya juga mengajak pembaca untuk mencoba sendiri: ubah nilai <code>set.seed</code>, ganti ukuran sampel, lalu perhatikan apa yang berubah pada hasilnya.</p>
@@ -311,7 +311,7 @@ Program Studi Data Science, ITSB<br>
 <p>Terwujudnya Template eBook ini tidak lepas dari bantuan, dukungan, dan doa banyak pihak. Dengan penuh rasa syukur, saya menyampaikan terima kasih yang sebesar-besarnya kepada:</p>
 <ul>
 <li><p><strong>Keluarga</strong>, yang senantiasa menjadi sumber motivasi dan dukungan moral di setiap langkah. Doa, kesabaran, dan kepercayaan yang diberikan menjadi kekuatan terbesar bagi saya.</p></li>
-<li><p><strong>Dosen pengampu, Bapak Bakti Siregar, M.Sc., CDS</strong>, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah <em>Introduction to Statistics</em>. Berikut profil singkat beliau:</p></li>
+<li><p><strong>Dosen pengampu, Mr.&nbsp;Bakti Siregar, M.Sc., CDS</strong>, atas bimbingan, ilmu, dan kesabaran dalam mengajar mata kuliah <em>Introduction to Statistics</em>. Berikut profil singkat beliau:</p></li>
 </ul>
 <div style="display:flow-root; margin:14px 0 18px 0;">
 <div style="float:left; width:212px; margin:14px 28px 14px 16px; text-align:center;">
@@ -323,6 +323,64 @@ Foto Bakti Siregar, M.Sc., CDS
 </p>
 </div>
 <p><a href="https://www.linkedin.com/in/dsciencelabs/">Bakti Siregar, M.Sc., CDS</a> bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau meraih gelar Magister dari Departemen Matematika Terapan (<em>Applied Mathematics</em>) National Sun Yat Sen University, Taiwan. Selain mengajar, beliau juga pernah bekerja sebagai <strong>Data Scientist Freelance</strong> di perusahaan-perusahaan ternama seperti <a href="https://www.jne.co.id/id/beranda">JNE</a>, <a href="https://www.samoragroup.co.id/home/en">Samora Group</a>, <a href="https://www.pertamina.com/">Pertamina</a>, dan saat ini masih aktif sebagai <strong>Data Scientist Freelance</strong> di PT. Green City Traffic. Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) <em>Big Data Analytics</em>, <em>Machine Learning</em>, Optimisasi, dan Analisis <em>Time Series</em> di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir menggunakan <em>tools</em> Big Data seperti Spark dan Hadoop. Beberapa <em>project</em> beliau dapat dilihat di link berikut: <a href="https://rpubs.com/dsciencelabs">Rpubs</a> dan <a href="https://github.com/pakardata1">Github</a>, <a href="https://dsciencelabs.github.io/web/index.html">Website</a>, dan <a href="https://www.kaggle.com/baktisiregar/code">Kaggle</a>.</p>
+</div>
+<ul>
+<li><strong>Pimpinan Program Studi dan seluruh dosen Program Studi Sains Data ITSB</strong>, yang telah menciptakan lingkungan belajar yang mendukung, serta membekali saya dengan fondasi ilmu yang menunjang penulisan eBook ini. Berikut profil singkat beliau-beliau:</li>
+</ul>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Andi.png" alt="Dr. Andi Pujo Rahadi, S.T., M.Sc." style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">
+Foto Dr.&nbsp;Andi Pujo Rahadi, S.T., M.Sc.
+</p>
+</div>
+<p><strong><a href="https://www.linkedin.com/in/andi-pujo-rahadi-51b2021ab/">Dr.&nbsp;Andi Pujo Rahadi, S.T., M.Sc.</a></strong> (Ketua Program Studi). Dosen Sains Data ITSB dengan keahlian di bidang <em>Data Science</em>, Python, <em>Machine Learning</em>, dan <em>Computer Vision</em>, yang juga menjabat sebagai IT Manager ITSB. Beliau meraih gelar Sarjana dari Institut Teknologi Pembangunan Surabaya pada 2004 dan gelar Magister dari Universitas Gadjah Mada pada 2016, serta berkiprah sebagai dosen sejak 2016 di kampus swasta maupun negeri. Di luar mengajar, beliau menjabat sebagai Senior Data Scientist di perusahaan <em>start up</em> dan konsultan IT nasional, dengan pengalaman proyek seperti model panen, <em>object detection</em>, <em>customer clustering</em>, dan prediksi <em>bank churn</em>. Beliau menguasai berbagai <em>tools</em> seperti TensorFlow, PyTorch, OpenCV, pandas, dan AWS SageMaker.</p>
+</div>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Monica.png" alt="Monica Mayeni Manurung, M.Kom." style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">
+Foto Monica Mayeni Manurung, M.Kom.
+</p>
+</div>
+<p><strong><a href="https://www.linkedin.com/in/monica-mayeni-m/">Monica Mayeni Manurung, M.Kom.</a></strong> (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian dalam analisis/desain sistem dan analisis data. Beliau meraih gelar Sarjana dari Universitas Gunadarma pada 1996 dan gelar Magister dari Universitas Amikom pada 2016, dan saat ini sedang melanjutkan studi di Chung Yuan Christian University. Beliau berdedikasi terhadap kemajuan pendidikan dan ilmu pengetahuan serta pengembangan diri sebagai pendidik, dengan mata kuliah yang diampu antara lain Struktur Data, Basis Data, Analisa Perancangan Sistem, dan Sistem Pendukung Keputusan.</p>
+</div>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Faisal.png" alt="Dr. M. Faisal, MBA." style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">
+Foto Dr.&nbsp;M. Faisal, MBA.
+</p>
+</div>
+<p><strong><a href="https://www.linkedin.com/in/dr-m-faisal-mba-6616ba12/">Dr.&nbsp;M. Faisal, MBA.</a></strong> (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian di bidang <em>Human Resources Management</em>, yang menjabat sebagai Wakil Rektor 2 Bidang Sumberdaya, Kerjasama &amp; Perencanaan ITSB. Beliau meraih gelar Sarjana dari Institut Pertanian Bogor (1993), Magister dari Universitas Indonesia (2005), dan Doktor dari Sekolah Bisnis IPB (2023). Dengan pengalaman lebih dari tiga puluh tahun di bidang Sumber Daya Manusia pada berbagai industri, beliau aktif dalam organisasi seperti APINDO dan Asosiasi Pulp dan Kertas Indonesia, serta telah menerbitkan penelitian di jurnal terindeks Scopus dan menulis beberapa buku.</p>
+</div>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Samsul.png" alt="Assoc Prof. Dr. Samsul Arifin, S.Si., M.Sc." style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">
+Foto Assoc Prof.&nbsp;Dr.&nbsp;Samsul Arifin, S.Si., M.Sc.
+</p>
+</div>
+<p><strong><a href="https://www.linkedin.com/in/saf212/">Assoc Prof.&nbsp;Dr.&nbsp;Samsul Arifin, S.Si., M.Sc.</a></strong> (Dosen Tetap). Dosen Sains Data ITSB dengan keahlian dalam Sains Data, <em>Math Education</em>, <em>Group &amp; Module Theory</em>, dan <em>Math Stat Computation</em>. Lahir di Kebumen pada 22 Februari 1985, beliau menempuh pendidikan Sarjana dan Magister Matematika di Universitas Gadjah Mada, lalu meraih gelar Doktor Matematika dari Institut Teknologi Bandung pada 2020. Beliau bergabung dengan ITSB pada 2024 dan mengampu berbagai mata kuliah, di antaranya Statistika Dasar, Biostatistika, Kalkulus, Aljabar Linier, dan Metode Numerik. Profil beliau dapat dilihat di <a href="https://linktr.ee/Samsul_Arifin_MathStat">Linktree</a>.</p>
+</div>
+<div style="display:flow-root; margin:14px 0 18px 0;">
+<div style="float:left; width:182px; margin:6px 26px 10px 16px; text-align:center;">
+<div style="box-sizing:border-box; width:170px; height:170px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid #B01E1E; box-shadow:0 0 0 8px rgba(176,30,30,.15); background:#fff;">
+<p><img src="images/dosen/Ade.png" alt="Dr. Eng. Ade Kurniawan, S.T., M.Kom." style="display:block; width:100%; height:100%; max-width:none; margin:0; object-fit:cover; object-position:center 15%; border-radius:50%;"></p>
+</div>
+<p style="font-size:13px;color:#8A6464;margin-top:16px;">
+Foto Dr.&nbsp;Eng. Ade Kurniawan, S.T., M.Kom.
+</p>
+</div>
+<p><strong><a href="https://www.linkedin.com/in/ade-kurniawan-ph-d-91b16473/">Dr.&nbsp;Eng. Ade Kurniawan, S.T., M.Kom.</a></strong> (Dosen Tetap). <em>Assistant Professor</em> sekaligus Direktur Sistem Informasi di ITSB. Beliau meraih gelar <em>Doctor of Engineering</em> dari Osaka University, Jepang, di bawah bimbingan Profesor Masayuki Murata, dengan penelitian mengenai <em>network forensics</em>, <em>adversarial examples</em>, dan integritas sensor pada sistem <em>machine learning</em>. Keahliannya mencakup keamanan siber, <em>adversarial machine learning</em>, <em>deep learning</em>, serta <em>trustworthy</em> dan <em>explainable AI</em>. Selain meneliti dan menerbitkan karya di jurnal serta konferensi internasional, beliau aktif menyelenggarakan pelatihan profesional di bidang kecerdasan buatan, <em>machine learning</em>, dan keamanan siber bagi industri dan lembaga pemerintah.</p>
 </div>
 <ul>
 <li><p><strong>Rekan-rekan dan Kolaborator</strong>, yang telah berbagi masukan, saran, serta kritik membangun.</p></li>
