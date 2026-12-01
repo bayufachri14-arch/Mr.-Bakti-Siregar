@@ -1,6 +1,6 @@
 ﻿---
-title: " Praktikum P10: Konsep dan Uji Hipotesis "# Judul utama dokumen
-subtitle: "Praktikum 10:Introduction to Statistics (SDT-11012)"# Subjudul sesi
+title: " Praktikum P11: Uji z dan Uji t "# Judul utama dokumen
+subtitle: "Praktikum 11:Introduction to Statistics (SDT-11012)"# Subjudul sesi
 author: "Bayu Fachri (52260027)"                 # Penulis
 date: "`r format(Sys.Date(), '29 November 2026')`"      # Tanggal otomatis
 
@@ -67,10 +67,10 @@ Mahasiswa **Sains Data** di **Institut Teknologi Sains Bandung** dengan rasa ing
 
 <div style="text-align:center; margin:20px 0;">
 <img class="zoom-img"
-     src="../images/poster/P10.png"
-     alt="Poster Praktikum P10: Konsep dan Uji Hipotesis"
+     src="../images/poster/P11.png"
+     alt="Poster Praktikum P11: Uji z dan Uji t"
      style="width:70%;max-width:100%;height:auto;border:3px solid #F5C2C2;border-radius:14px;box-shadow:0 10px 24px rgba(110,16,16,.22);" />
-<p style="font-size:13px;color:#8A6464;margin-top:8px;">Poster Praktikum P10: Konsep dan Uji Hipotesis</p>
+<p style="font-size:13px;color:#8A6464;margin-top:8px;">Poster Praktikum P11: Uji z dan Uji t</p>
 </div>
 
 ```{r}
@@ -116,7 +116,7 @@ judul_panel <- function(fig, labels) {
 **Program Studi:** Data Science\
 **Konteks Sesi:** Pertemuan 11 – Uji z dan Uji t
 
-Pertemuan 10 membangun kerangka uji hipotesis dengan satu kendaraan: uji z satu sampel dengan $\sigma$ diketahui. Di dunia nyata, pertanyaan yang muncul lebih beragam:
+Pertemuan 11 membangun kerangka uji hipotesis dengan satu kendaraan: uji z satu sampel dengan $\sigma$ diketahui. Di dunia nyata, pertanyaan yang muncul lebih beragam:
 
 - "Apakah rata-rata waktu penyelesaian tiket support memenuhi target 24 jam?" – satu kelompok dibandingkan dengan sebuah angka.
 - "Apakah desain halaman checkout baru lebih cepat daripada desain lama?" – dua kelompok independen.
