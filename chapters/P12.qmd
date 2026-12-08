@@ -1,8 +1,8 @@
 ---
-title: "Praktikum P12: Uji F dan One-Way ANOVA"
-subtitle: "Praktikum 12: Introduction to Statistics (SDT-11012)"
-author: "Bayu Fachri (52260027)"
-date: "6 Desember 2026"
+title: "Praktikum P12: Uji F dan One-Way ANOVA"                     # Judul utama dokumen
+subtitle: "Praktikum 12:Introduction to Statistics (SDT-11012)"     # Subjudul sesi
+author: "Bayu Fachri (52260027)"                                    # Penulis
+date: "`r format(Sys.Date(), '%B %d, %Y')`"                         # Tanggal otomatis
 ---
 
 <div style="text-align:center;">
