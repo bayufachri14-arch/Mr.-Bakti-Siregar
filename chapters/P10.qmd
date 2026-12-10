@@ -4,55 +4,42 @@ subtitle: "Praktikum 10:Introduction to Statistics (SDT-11012)"# Subjudul sesi
 author: "Bayu Fachri (52260027)"                 # Penulis
 date: "`r format(Sys.Date(), '29 November 2026')`"      # Tanggal otomatis
 
-output:
-  rmdformats::readthedown:                       # Format HTML Readthedown
-    self_contained: false                        # Resource eksternal (CSS/JS terpisah)
-    lib_dir: libs                                # Folder library
-    thumbnails: true                             # Thumbnail gambar
-    lightbox: true                               # Klik untuk zoom gambar
-    gallery: true                                # Mode galeri gambar
-    number_sections: true                        # Penomoran otomatis heading
-    toc_depth: 3                                 # Sidebar tampil sampai ###
-                                                # (tanpa toc:true → hindari konflik)
-    df_print: "paged"                            # Tabel dengan pagination
-    code_folding: "show"                         # Kode bisa disembunyikan
-    code_download: no                            # Disable download kode
 
-css: "style.css"                                 # Styling tambahan
 ---
+
+
 <div style="text-align:center;">
 
 <img class="zoom-img"
-    src="https://media.licdn.com/dms/image/v2/D5603AQFaplG0gPGOtw/profile-displayphoto-scale_400_400/B56aHnjunAKkAg-/0/1794886267105?e=1796860800&v=beta&t=-ntmWtReCAL6wYjHoF-PwhGEQZZH3NuA0x6UQuVIPk0"
-    style="width:250px;height:250px;border-radius:50%;
-            border:2px solid #2c3e50;
-            display:block;margin:auto;" />
+     src="../images/author/Bayu.jpg"
+     alt="Bayu Fachri"
+     style="width:250px;height:250px;border-radius:50%;object-fit:cover;object-position:center 26%;border:2px solid #2c3e50;display:block;margin:auto;" />
 
 <h3 class="zoom-text" style="margin-top:12px;">Bayu Fachri (52260027)</h3>
 
 <p style="text-align:center;font-size:14px;margin-top:3px;">
 <a class="zoom-link" href="https://www.linkedin.com/in/bayu-fachri-838b802ba/" target="_blank" rel="noopener noreferrer"
-  style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
-      style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
+       style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
 </a>
 <span style="margin:0 10px;">|</span>
 <a class="zoom-link" href="https://rpubs.com/BBY" target="_blank" rel="noopener noreferrer"
-  style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://framalibre.org/images/logo/Rstudio.png"
-      style="width:16px;height:16px;vertical-align:middle;"> R.Pubs
+       style="width:16px;height:16px;vertical-align:middle;"> R.Pubs
 </a>
 <span style="margin:0 12px;">|</span>
 <a class="zoom-link" href="https://github.com/bayufachri14-arch" target="_blank" rel="noopener noreferrer"
-  style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
-      style="width:16px;height:16px;vertical-align:middle;"> GitHub
+       style="width:16px;height:16px;vertical-align:middle;"> GitHub
 </a>
 <span style="margin:0 10px;">|</span>
 <a class="zoom-link" href="mailto:bayufachri14@gmail.com"
-  style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://static.vecteezy.com/system/resources/previews/022/484/508/non_2x/google-mail-gmail-icon-logo-symbol-free-png.png"
-      style="width:16px;height:16px;vertical-align:middle;"> Email
+       style="width:16px;height:16px;vertical-align:middle;"> Email
 </a>
 </p>
 
