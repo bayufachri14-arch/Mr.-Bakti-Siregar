@@ -1136,4 +1136,151 @@ window.addEventListener("load", function () {
   else { box.classList.add("btt-float"); document.body.appendChild(box); }
 });
 </script>
+<style>.btt-reading { background:#fff3b0; border-radius:4px; }</style>
+<script>
+window.addEventListener("load", function () {
+  var box = document.querySelector(".btt-box");
+  if (!box || !("speechSynthesis" in window)) return;
+  var synth = window.speechSynthesis, session = 0, current = null;
+
+  function button(text) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btt-btn btt-tts"; b.innerHTML = text;
+    box.appendChild(b); return b;
+  }
+  var play = button("&#128266; Bacakan");
+  var pause = button("Jeda Suara");
+  var halt = button("Stop Suara");
+
+  function stop() {
+    session++; synth.cancel(); pause.textContent = "Jeda Suara";
+    if (current) current.classList.remove("btt-reading");
+  }
+
+  play.addEventListener("click", function () {
+    stop(); synth.resume();
+    var id = session;
+    var items = Array.from(document.querySelectorAll(
+      "#quarto-document-content h1, #quarto-document-content h2, #quarto-document-content h3, #quarto-document-content p, #quarto-document-content li"
+    )).filter(function (el) { return el.offsetParent && !el.querySelector("p, li"); });
+    var i = 0;
+    // mulai dari bagian yang sedang terlihat di layar
+    while (i < items.length - 1 && items[i].getBoundingClientRect().bottom < 0) i++;
+
+    function nextItem() {
+      if (current) current.classList.remove("btt-reading");
+      if (id !== session || i >= items.length) return;
+      current = items[i++];
+      current.classList.add("btt-reading");
+      current.scrollIntoView({ block: "center", behavior: "smooth" });
+      var parts = window.bttText(current).split(/(?<=[.!?])\s+/), j = 0;
+      (function say() {
+        if (id !== session) return;
+        if (j >= parts.length) { nextItem(); return; }
+        var u = new SpeechSynthesisUtterance(parts[j++]);
+        u.lang = "id-ID"; u.onend = say;
+        synth.speak(u);
+      })();
+    }
+    nextItem();
+  });
+
+  pause.addEventListener("click", function () {
+    if (synth.paused) { synth.resume(); pause.textContent = "Jeda Suara"; }
+    else if (synth.speaking) { synth.pause(); pause.textContent = "Lanjut Suara"; }
+  });
+  halt.addEventListener("click", stop);
+  window.addEventListener("beforeunload", stop);
+});
+</script>
+<style>
+#quarto-document-content, #quarto-document-content * { -webkit-user-select:text !important; user-select:text !important; }
+.btt-mode #quarto-document-content :is(p,li,h1,h2,h3,h4,td,th):hover { outline:2px dashed #7f0000; cursor:pointer; }
+</style>
+<script>
+window.addEventListener("load", function () {
+  var box = document.querySelector(".btt-box");
+  if (!box || !("speechSynthesis" in window)) return;
+  var synth = window.speechSynthesis, token = 0, on = false;
+  var halt = Array.from(box.querySelectorAll(".btt-tts"))
+    .find(function (b) { return b.textContent === "Stop Suara"; });
+
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btt-btn btt-klik";
+  btn.textContent = "Klik untuk Baca";
+  box.appendChild(btn);
+
+  btn.addEventListener("click", function () {
+    on = !on;
+    document.body.classList.toggle("btt-mode", on);
+    btn.textContent = on ? "Selesai Memilih" : "Klik untuk Baca";
+  });
+
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".btt-tts");
+    if (b && !/Jeda|Lanjut/.test(b.textContent)) token++;
+  }, true);
+
+  document.addEventListener("click", function (e) {
+    var el = on && e.target.closest("#quarto-document-content :is(p,li,h1,h2,h3,h4,td,th)");
+    if (!el) return;
+    e.preventDefault();
+    if (halt) halt.click();
+    synth.cancel(); synth.resume();
+    var id = ++token, j = 0;
+    var parts = window.bttText(el).split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
+    (function say() {
+      if (id !== token || j >= parts.length) return;
+      var u = new SpeechSynthesisUtterance(parts[j++]);
+      u.lang = "id-ID"; u.onend = say;
+      synth.speak(u);
+    })();
+  });
+});
+</script>
+<script>
+window.bttText = function (el) {
+  var kata = { sigma:"sigma", mu:"mu", nu:"nu", alpha:"alfa", beta:"beta", pi:"pi", chi:"chi",
+    lambda:"lambda", rho:"rho", theta:"theta", Delta:"delta", delta:"delta", sum:"jumlah",
+    le:"kurang dari atau sama dengan", leq:"kurang dari atau sama dengan",
+    ge:"lebih dari atau sama dengan", geq:"lebih dari atau sama dengan",
+    ne:"tidak sama dengan", neq:"tidak sama dengan", approx:"kira-kira sama dengan",
+    pm:"plus minus", times:"kali", cdot:"kali", sim:"berdistribusi", infty:"tak hingga" };
+
+  function tex(s) {
+    var lama;
+    s = s.replace(/\\(text|textbf|mathrm|mathbf|mathit|mathcal|operatorname)\s*/g, "")
+         .replace(/\\(left|right)/g, "");
+    do {
+      lama = s;
+      s = s.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, " $1 per $2 ")
+           .replace(/\\sqrt\s*\{([^{}]*)\}/g, " akar $1 ")
+           .replace(/\\(bar|overline)\s*\{([^{}]*)\}/g, " $2 bar ")
+           .replace(/\\(hat|widehat)\s*\{([^{}]*)\}/g, " $2 hat ")
+           .replace(/\^\s*(\{2\}|2)/g, " kuadrat ")
+           .replace(/\^\s*\{([^{}]*)\}/g, " pangkat $1 ")
+           .replace(/_\s*\{([^{}]*)\}/g, " $1 ");
+    } while (s !== lama);
+    return s.replace(/\\([A-Za-z]+)/g, function (m, n) { return " " + (kata[n] || n) + " "; })
+      .replace(/\^/g, " pangkat ").replace(/_/g, " ")
+      .replace(/=/g, " sama dengan ").replace(/</g, " kurang dari ").replace(/>/g, " lebih dari ")
+      .replace(/\+/g, " tambah ").replace(/\//g, " per ").replace(/-(?!kira)/g, " minus ")
+      .replace(/[\\{}]/g, " ");
+  }
+
+  if (window.MathJax && MathJax.startup && MathJax.startup.document) {
+    Array.from(MathJax.startup.document.math).forEach(function (m) {
+      if (m.typesetRoot) m.typesetRoot.setAttribute("data-tex", m.math);
+    });
+  }
+  var salin = el.cloneNode(true);
+  salin.querySelectorAll("mjx-container, .katex").forEach(function (m) {
+    var a = m.querySelector("annotation");
+    var sumber = m.getAttribute("data-tex") || (a && a.textContent);
+    if (sumber) m.replaceWith(" " + tex(sumber) + " ");
+  });
+  return salin.textContent.replace(/\s+/g, " ").trim();
+};
+</script>
 ```
