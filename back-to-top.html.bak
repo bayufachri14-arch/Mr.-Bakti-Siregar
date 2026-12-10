@@ -1,0 +1,33 @@
+<style>
+.btt-box { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:22px; }
+.btt-robot { width:110px; height:auto; }
+.btt-btn { background:#7f0000; color:#fff !important; text-decoration:none !important;
+  padding:8px 20px; border-radius:999px; font-weight:600; font-size:.85rem;
+  box-shadow:0 4px 10px rgba(110,16,16,.3); transition:transform .15s, background .15s; }
+.btt-btn:hover { background:#a00000; transform:translateY(-2px); }
+.btt-badge { background:rgba(127,0,0,.1); color:#5a0a0a; font-size:.72rem;
+  padding:4px 12px; border-radius:999px; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var side = document.querySelector("#quarto-margin-sidebar");
+  if (!side) return;
+  var meta = document.querySelector('meta[name="quarto:offset"]');
+  var root = meta ? meta.content : "./";
+  var m = location.pathname.match(/P\d+/i);
+  var modul = m ? m[0].toUpperCase() : "";
+  var box = document.createElement("div");
+  box.className = "btt-box";
+  box.innerHTML =
+    '<img class="btt-robot" src="' + root + 'images/robot.png" alt="Maskot">' +
+    '<a href="#" class="btt-btn">Kembali ke Atas &#8593;</a>' +
+    '<span class="btt-badge">SDT-11012' + (modul ? " &bull; Modul " + modul : "") + '</span>';
+  box.querySelector(".btt-btn").addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  var actions = side.querySelector(".toc-actions");
+  if (actions) actions.insertAdjacentElement("afterend", box);
+  else side.appendChild(box);
+});
+</script>
