@@ -1,0 +1,728 @@
+---
+title: "Praktikum P13: Two-Way ANOVA"
+subtitle: "Praktikum 13: Introduction to Statistics (SDT-11012)"
+author: "Bayu Fachri (52260027)"
+date: "17 Desember 2026"
+modul: "P13"
+judul-poster: "Two-Way ANOVA"
+---
+
+{{< include /_cover/cover.qmd >}}
+
+{{< include /_daftarisi/daftarisi.qmd >}}
+
+```{r}
+#| label: setup-helper
+#| include: false
+
+library(magrittr)  # operator pipa %>%
+library(plotly)    # grafik interaktif
+library(knitr)     # fungsi kable() untuk tabel rapi
+
+warna <- c("#8B0000", "#FC8D59", "#B30000")   # palet merah seperti P10 dan P11
+
+# plot_interaksi(): satu garis untuk setiap taraf faktor "garis"
+#   x = faktor pada sumbu datar, garis = faktor pembeda garis, y = data angka
+plot_interaksi <- function(x, garis, y, xlab = "", ylab = "", judul = "") {
+  x <- factor(x); garis <- factor(garis)
+  m <- tapply(y, list(garis, x), mean)        # mean sel
+  fig <- plot_ly()
+  for (i in seq_len(nrow(m))) {
+    fig <- fig %>% add_trace(x = colnames(m), y = as.numeric(m[i, ]),
+      type = "scatter", mode = "lines+markers", name = rownames(m)[i],
+      line = list(color = warna[i], width = 2.5),
+      marker = list(color = warna[i], size = 9))
+  }
+  fig %>% layout(title = list(text = paste0("<b>", judul, "</b>")),
+    xaxis = list(title = xlab, type = "category", showgrid = FALSE),
+    yaxis = list(title = ylab, showgrid = FALSE, zeroline = FALSE),
+    margin = list(t = 60))
+}
+
+# cek_residual(): QQ-plot dan residual vs fitted dalam satu gambar
+cek_residual <- function(model) {
+  r <- unname(residuals(model)); f <- unname(fitted(model))
+  q <- qqnorm(r, plot.it = FALSE)
+  b <- diff(quantile(r, c(.25, .75))) / diff(qnorm(c(.25, .75)))  # kemiringan garis acuan
+  a <- quantile(r, .25) - b * qnorm(.25)                          # titik potong
+  xr <- range(q$x)
+  p1 <- plot_ly() %>%
+    add_markers(x = q$x, y = q$y, marker = list(color = "#8B0000")) %>%
+    add_lines(x = xr, y = unname(a) + unname(b) * xr, line = list(color = "#FC8D59")) %>%
+    layout(xaxis = list(title = "Kuantil teoretis"), yaxis = list(title = "Kuantil sampel"))
+  p2 <- plot_ly() %>%
+    add_markers(x = f, y = r, marker = list(color = "#8B0000")) %>%
+    add_lines(x = range(f), y = c(0, 0), line = list(color = "#FC8D59", dash = "dash")) %>%
+    layout(xaxis = list(title = "Fitted (mean sel)"), yaxis = list(title = "Residual"))
+  subplot(p1, p2, nrows = 1, margin = 0.07, titleX = TRUE, titleY = TRUE) %>%
+    layout(showlegend = FALSE, margin = list(t = 60),
+      title = list(text = "<b>QQ-plot residual (kiri) dan Residual vs Fitted (kanan)</b>"))
+}
+```
+
+## Kata Pengantar {.unnumbered}
+
+Buku praktikum kecil ini disusun untuk mempelajari **Two-Way ANOVA** (analisis varians dua arah) sedikit demi sedikit. Setiap bab mengikuti pola yang sama: **cerita atau konsep**, **rumus**, **kode R**, lalu **interpretasi** dalam bahasa sehari-hari. Kamu tidak harus hafal rumus untuk mulai; pahami dulu pertanyaannya.
+
+### Cara Menggunakan Buku Ini {.unnumbered}
+
+1. Baca Bab 1–3 untuk menangkap ide besarnya, terutama arti **interaksi**.
+2. Ikuti Bab 4–7 sambil menjalankan kodenya di RStudio.
+3. Uji pemahaman lewat Bab 8–9, lalu gunakan Bab 10–12 sebagai contekan.
+
+### Bekal Awal: Apa yang Perlu Sudah Dipahami? {.unnumbered}
+
+- **Rata-rata** dan **simpangan baku** (seberapa menyebar data).
+- **Uji hipotesis**: $H_0$, $H_1$, $\alpha$, dan *p-value* (Pertemuan 10–11).
+- **One-Way ANOVA** dan uji F (Pertemuan 12).
+
+::: {.callout-note title="Pengingat: ANOVA itu apa?"}
+ANOVA membandingkan **rata-rata** dengan cara membandingkan **variasi**. Statistik $F = \dfrac{\text{variasi antarkelompok}}{\text{variasi di dalam kelompok}}$. Kalau perbedaan antarkelompok jauh lebih besar daripada "keributan" di dalam kelompok, $F$ besar dan *p-value* kecil.
+
+- *p-value* $\le 0{,}05$: **tolak $H_0$**, ada bukti perbedaan.
+- *p-value* $> 0{,}05$: **gagal menolak $H_0$**, bukti belum cukup (bukan berarti pasti sama).
+:::
+
+## Pendahuluan {#bab-1}
+
+**Program Studi:** Data Science\
+**Konteks Sesi:** Pertemuan 13 – Two-Way ANOVA
+
+Sebuah tim pemasaran ingin tahu apakah **format iklan** (video atau gambar) memengaruhi tingkat klik, dan apakah **platform** (Instagram, TikTok, YouTube) juga berpengaruh. Mereka bisa menjalankan dua One-Way ANOVA terpisah, tetapi pertanyaan paling menarik akan terlewat: **apakah format terbaik bergantung pada platformnya?** Mungkin video unggul di TikTok, tetapi gambar sama baiknya di Instagram.
+
+Two-Way ANOVA menganalisis **dua faktor** sekaligus terhadap **satu variabel dependen numerik**, dan menjawab tiga pertanyaan:
+
+1. Apakah faktor A berpengaruh? (**efek utama A**)
+2. Apakah faktor B berpengaruh? (**efek utama B**)
+3. Apakah pengaruh A **bergantung pada** taraf B? (**interaksi A × B**)
+
+**Analogi sederhana:** kopi (faktor A: pakai gula atau tidak) dan suhu (faktor B: panas atau dingin). Kalau gula selalu menambah nikmat sebesar yang sama, tidak ada interaksi. Kalau gula enak sekali di kopi dingin tetapi biasa saja di kopi panas, itulah **interaksi**.
+
+### Tujuan Pembelajaran
+
+Setelah menyelesaikan praktikum ini, mahasiswa mampu:
+
+1. Menjelaskan desain faktorial dua faktor, variabel dependen, sel, dan replikasi.
+2. Membedakan efek utama dan interaksi, serta membacanya dari plot interaksi.
+3. Menguraikan variasi total menjadi SSA, SSB, SSAB, dan SSE, lalu menyusun tabel ANOVA secara manual dan dengan `aov()`.
+4. Menafsirkan hasil dengan urutan yang benar: **interaksi dahulu**, baru efek utama.
+5. Melakukan analisis lanjutan: *simple effects* dan Tukey HSD.
+6. Memeriksa asumsi dan memahami isu data tidak seimbang.
+
+### Peta Alur Belajar
+
+| Tahap | Bagian | Fokus |
+|:------|:-------|:------|
+| 1 | Desain Faktorial | Dua faktor, satu respons, sel, replikasi |
+| 2 | Efek Utama dan Interaksi | Plot interaksi; empat pola khas |
+| 3 | Model dan Dekomposisi | SST = SSA + SSB + SSAB + SSE |
+| 4 | Tabel ANOVA | Manual dan `aov(y ~ A * B)` |
+| 5 | Menafsirkan | Interaksi dulu; *simple effects*; Tukey |
+| 6 | Asumsi | Residual; urutan faktor |
+| 7–8 | Studi Kasus dan Latihan | `ToothGrowth`; `warpbreaks` |
+| 9–11 | Referensi Praktis | Kesalahan umum, *cheat sheet*, glosarium |
+
+Analisis memakai **base R**; grafik memakai **plotly** dan tabel memakai **knitr**. Jika belum terpasang, jalankan sekali `install.packages(c("plotly", "knitr"))`.
+
+::: {.callout-note title="Interpretasi Bab 1: Pendahuluan"}
+**Interpretasi:** Keunggulan Two-Way ANOVA bukan sekadar "menghemat satu analisis". Ia bisa menemukan **interaksi**, yang tidak akan pernah terlihat kalau kedua faktor diuji sendiri-sendiri. Bagi tim pemasaran, ini beda antara saran "pakai video" dan saran yang lebih tepat: "pakai video terutama di TikTok".
+:::
+
+## Konsep Desain Faktorial {#bab-2}
+
+| Istilah | Arti | Contoh iklan |
+|:--|:--|:--|
+| Variabel dependen | Variabel numerik yang diukur | *Click-through rate* (CTR, %) |
+| Faktor A | Variabel kategorik pertama, $a$ taraf | Format: Video, Gambar ($a=2$) |
+| Faktor B | Variabel kategorik kedua, $b$ taraf | Platform: Instagram, TikTok, YouTube ($b=3$) |
+| Sel | Satu kombinasi taraf A dan B | Video–TikTok |
+| Replikasi ($n$) | Banyaknya observasi per sel | 5 kampanye per kombinasi |
+| Desain seimbang | Semua sel berukuran sama | $2 \times 3 \times 5 = 30$ observasi |
+
+Desain ini disebut **faktorial 2×3**: setiap format dipasangkan dengan setiap platform, sehingga ada 6 sel.
+
+```{r}
+set.seed(1301)                                       # agar data acak selalu sama
+iklan <- expand.grid(ulangan = 1:5,                  # semua kombinasi ulangan x platform x format
+                     platform = c("Instagram", "TikTok", "YouTube"),
+                     format = c("Gambar", "Video"))
+iklan <- iklan[, c("format", "platform", "ulangan")] # susun ulang kolom
+mean_sel <- matrix(c(2.4, 2.1, 1.8,                  # Gambar: IG, TikTok, YouTube
+                     2.6, 3.9, 2.9),                 # Video
+                   nrow = 2, byrow = TRUE,
+                   dimnames = list(c("Gambar", "Video"), c("Instagram", "TikTok", "YouTube")))
+iklan$ctr <- round(mean_sel[cbind(as.character(iklan$format), as.character(iklan$platform))] +
+                     rnorm(nrow(iklan), 0, 0.35), 2) # mean sel + gangguan acak
+head(iklan)                                          # 6 baris pertama
+table(iklan$format, iklan$platform)                  # cek: 5 data per sel
+```
+
+::: {.callout-tip title="Interpretasi: Data Iklan"}
+**Interpretasi:** Data ini **simulasi**: nilai rata-rata tiap sel ditentukan lebih dulu, lalu diberi gangguan acak. Tabel menunjukkan setiap sel berisi tepat 5 observasi, jadi desainnya **seimbang**. Satu baris data mewakili satu kampanye dengan satu format, satu platform, dan satu nilai CTR.
+:::
+
+::: {.callout-note title="Interpretasi Bab 2: Desain Faktorial"}
+**Interpretasi:** Sebelum menghitung apa pun, kenali dulu "siapa" responsnya, apa dua faktornya, dan berapa data di tiap sel. Replikasi ($n>1$) wajib ada supaya interaksi bisa diuji.
+:::
+
+## Efek Utama dan Efek Interaksi {#bab-3}
+
+### Tabel Mean Sel dan Mean Marginal
+
+**Mean sel** adalah rata-rata satu kombinasi. **Mean marginal** adalah rata-rata satu taraf, digabung dari semua taraf faktor lain.
+
+```{r}
+tab_mean <- tapply(iklan$ctr, list(iklan$format, iklan$platform), mean)  # mean sel
+tab_lengkap <- rbind(cbind(tab_mean, Mean_format = rowMeans(tab_mean)),
+                     Mean_platform = c(colMeans(tab_mean), mean(iklan$ctr)))
+kable(round(tab_lengkap, 3), caption = "Mean sel dan mean marginal CTR (%)")
+```
+
+- **Efek utama format:** bandingkan mean marginal baris.
+- **Efek utama platform:** bandingkan mean marginal kolom.
+- **Interaksi:** apakah selisih Video – Gambar **sama** di setiap platform?
+
+```{r}
+round(tab_mean["Video", ] - tab_mean["Gambar", ], 3)   # selisih per platform
+```
+
+::: {.callout-tip title="Interpretasi: Mean Sel dan Marginal"}
+**Interpretasi:** Secara rata-rata video (3,069%) mengungguli gambar (2,065%). Tetapi keunggulannya tidak rata: hanya 0,276 poin di Instagram, 0,904 di YouTube, dan 1,830 di TikTok. Selisih yang berubah-ubah inilah **tanda** interaksi; kepastiannya diuji di Bab 5.
+:::
+
+### Plot Interaksi
+
+```{r}
+plot_interaksi(iklan$platform, iklan$format, iklan$ctr,
+               "Platform", "Rata-rata CTR (%)", "Plot Interaksi: Format x Platform")
+```
+
+**Kaidah membaca:** garis **sejajar** berarti tidak ada interaksi; garis **tidak sejajar** (melebar, menyempit, atau bersilangan) menandakan interaksi.
+
+::: {.callout-tip title="Interpretasi: Plot Interaksi Iklan"}
+**Interpretasi:** Garis video selalu di atas garis gambar, tetapi jaraknya berbeda-beda dan paling lebar di TikTok. Garis video melonjak di TikTok, sedangkan garis gambar justru sedikit turun. Arahkan kursor ke titik untuk melihat nilainya.
+:::
+
+### Empat Pola Khas
+
+```{r}
+pola <- list(
+  "Hanya efek utama A"    = rbind(c(5, 5, 5),   c(8, 8, 8)),
+  "Efek A dan B, tanpa interaksi" = rbind(c(4, 6, 8), c(6, 8, 10)),
+  "Interaksi (melebar)"   = rbind(c(5, 5.5, 6), c(5, 7.5, 10)),
+  "Interaksi bersilangan" = rbind(c(4, 6, 8),   c(8, 6, 4))
+)
+panel <- lapply(seq_along(pola), function(k) {       # buat satu panel untuk tiap pola
+  m <- pola[[k]]; fig <- plot_ly()
+  for (i in 1:2) fig <- fig %>% add_trace(x = c("B1", "B2", "B3"), y = m[i, ],
+    type = "scatter", mode = "lines+markers", name = paste0("A", i),
+    legendgroup = paste0("A", i), showlegend = (k == 1),
+    line = list(color = warna[i]), marker = list(color = warna[i]))
+  fig %>% layout(yaxis = list(range = c(2, 11)))
+})
+fig <- subplot(panel, nrows = 2, shareY = TRUE, margin = 0.06)
+tata <- list(c(.22, 1.02), c(.78, 1.02), c(.22, .45), c(.78, .45))  # posisi judul
+fig %>% layout(margin = list(t = 60), annotations = lapply(1:4, function(k)
+  list(text = paste0("<b>", names(pola)[k], "</b>"), x = tata[[k]][1], y = tata[[k]][2],
+       xref = "paper", yref = "paper", xanchor = "center", showarrow = FALSE)))
+```
+
+| Pola | Bentuk garis | Artinya |
+|:--|:--|:--|
+| Hanya efek A | Datar, berjarak | B tidak berpengaruh |
+| Efek A dan B | Naik, sejajar | Keduanya berpengaruh, saling bebas |
+| Melebar | Menjauh | Pengaruh A makin besar pada B tertentu |
+| Bersilangan | Berpotongan | Arah pengaruh A berbalik |
+
+::: {.callout-tip title="Interpretasi: Empat Pola Khas"}
+**Interpretasi:** Perhatikan pola bersilangan. Rata-rata marginal A1 dan A2 sama-sama 6, sehingga efek utama A tampak nol, padahal A sangat berpengaruh, hanya arahnya berbalik menurut B. Karena itu **interaksi harus diperiksa sebelum efek utama**.
+:::
+
+::: {.callout-note title="Interpretasi Bab 3: Efek Utama dan Interaksi"}
+**Interpretasi:** Efek utama adalah cerita "rata-rata", interaksi adalah cerita "tergantung". Plot memberi dugaan, uji F memberi pembuktian.
+:::
+
+## Model dan Dekomposisi Variasi {#bab-4}
+
+### Model Two-Way ANOVA
+
+$$
+y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}
+$$
+
+Dibaca: **satu nilai data** = rata-rata umum + efek faktor A + efek faktor B + efek interaksi + galat acak.
+
+### Tiga Pasang Hipotesis
+
+| Efek | $H_0$ | $H_1$ |
+|:--|:--|:--|
+| Utama A | Semua $\alpha_i = 0$ | Setidaknya satu $\alpha_i \ne 0$ |
+| Utama B | Semua $\beta_j = 0$ | Setidaknya satu $\beta_j \ne 0$ |
+| Interaksi | Semua $(\alpha\beta)_{ij} = 0$ | Setidaknya satu $(\alpha\beta)_{ij} \ne 0$ |
+
+### Dekomposisi (Desain Seimbang)
+
+$$SST = SSA + SSB + SSAB + SSE$$
+
+| Sumber | Sum of Squares | df |
+|:--|:--|:--|
+| Faktor A | $SSA = bn\sum_i(\bar y_{i\cdot}-\bar y)^2$ | $a-1$ |
+| Faktor B | $SSB = an\sum_j(\bar y_{\cdot j}-\bar y)^2$ | $b-1$ |
+| Interaksi | $SSAB = n\sum_i\sum_j(\bar y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y)^2$ | $(a-1)(b-1)$ |
+| Galat | $SSE = \sum_i\sum_j\sum_k(y_{ijk}-\bar y_{ij})^2$ | $ab(n-1)$ |
+| Total | $SST = \sum(y_{ijk}-\bar y)^2$ | $abn-1$ |
+
+Suku interaksi mengukur seberapa jauh mean sel menyimpang dari tebakan "efek utama saja", yaitu $\bar y_{i\cdot}+\bar y_{\cdot j}-\bar y$.
+
+::: {.callout-note title="Interpretasi Bab 4: Dekomposisi Variasi"}
+**Interpretasi:** Bayangkan total keragaman data sebagai satu kue. Kue itu dipotong empat: bagian format, bagian platform, bagian kombinasi keduanya, dan sisa yang tidak bisa dijelaskan (galat). Semakin besar potongan suatu efek dibanding galat, semakin kuat buktinya.
+:::
+
+## Tabel Two-Way ANOVA {#bab-5}
+
+### Perhitungan Manual
+
+```{r}
+y <- iklan$ctr; A <- iklan$format; B <- iklan$platform
+a <- nlevels(A); b <- nlevels(B); n <- 5             # banyak taraf dan replikasi
+gm <- mean(y)                                        # grand mean
+mA <- tapply(y, A, mean); mB <- tapply(y, B, mean)   # mean marginal
+mAB <- tapply(y, list(A, B), mean)                   # mean sel
+
+SSA  <- b * n * sum((mA - gm)^2)
+SSB  <- a * n * sum((mB - gm)^2)
+SSAB <- n * sum((mAB - outer(mA, rep(1, b)) - outer(rep(1, a), mB) + gm)^2)
+SSE  <- sum((y - mAB[cbind(as.character(A), as.character(B))])^2)
+SST  <- sum((y - gm)^2)
+
+round(c(SSA = SSA, SSB = SSB, SSAB = SSAB, SSE = SSE,
+        Jumlah = SSA + SSB + SSAB + SSE, SST = SST), 4)
+```
+
+::: {.callout-tip title="Interpretasi: Sum of Squares"}
+**Interpretasi:** Jumlah keempat komponen (14,4268) sama persis dengan SST, bukti bahwa dekomposisinya benar. Format menyumbang paling besar (7,55), disusul interaksi (3,06), galat (2,45), dan platform (1,37).
+:::
+
+```{r}
+df_ <- c(a - 1, b - 1, (a - 1) * (b - 1), a * b * (n - 1))  # derajat bebas
+SS  <- c(SSA, SSB, SSAB, SSE)
+MS  <- SS / df_                                             # mean square
+Fv  <- MS[1:3] / MS[4]                                      # statistik F
+pv  <- 1 - pf(Fv, df_[1:3], df_[4])                         # p-value
+
+kable(data.frame(Sumber = c("Format (A)", "Platform (B)", "Format x Platform", "Residual"),
+                 df = df_, SS = SS, MS = MS, F = c(Fv, NA),
+                 p_value = c(format.pval(pv, digits = 3), NA)),
+      digits = 4, caption = "Tabel Two-Way ANOVA (perhitungan manual)")
+```
+
+### Dengan `aov()`
+
+Formula `A * B` adalah singkatan dari `A + B + A:B`.
+
+```{r}
+model_iklan <- aov(ctr ~ format * platform, data = iklan)
+summary(model_iklan)
+```
+
+::: {.callout-tip title="Interpretasi: Tabel ANOVA Iklan"}
+**Interpretasi:** Hasil `aov()` identik dengan hitungan manual.
+
+- **Interaksi:** $F(2,24)=14{,}95$, $p \approx 0{,}00006$. Signifikan, jadi pengaruh format bergantung pada platform.
+- **Format:** $F(1,24)=73{,}89$, $p<0{,}001$. Signifikan.
+- **Platform:** $F(2,24)=6{,}70$, $p=0{,}0049$. Signifikan.
+
+Karena interaksinya signifikan, kedua efek utama harus dibaca dengan hati-hati.
+:::
+
+### Besar Efek: Partial Eta Squared
+
+$$\eta_p^2 = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}$$
+
+```{r}
+round(setNames(SS[1:3] / (SS[1:3] + SSE), c("Format", "Platform", "Interaksi")), 3)
+```
+
+::: {.callout-tip title="Interpretasi: Besar Efek"}
+**Interpretasi:** *p-value* menjawab "apakah ada efek", $\eta_p^2$ menjawab "seberapa besar". Format sangat kuat (0,755), interaksi besar (0,555), dan platform paling kecil (0,358), meskipun masih tergolong besar.
+:::
+
+::: {.callout-note title="Interpretasi Bab 5: Tabel ANOVA"}
+**Interpretasi:** Satu tabel ANOVA memuat tiga uji sekaligus. Baca **baris interaksi lebih dulu**, lalu baru baris efek utama.
+:::
+
+## Menafsirkan Hasil Two-Way ANOVA {#bab-6}
+
+### Urutan Menafsirkan
+
+```{mermaid}
+flowchart TD
+  A[Cek p-value interaksi] --> B{Signifikan?}
+  B -->|Ya| C[Gambar plot interaksi]
+  C --> D[Analisis simple effects atau Tukey pada sel]
+  B -->|Tidak| E[Tafsirkan efek utama langsung]
+  E --> F[Tukey pada faktor yang signifikan]
+```
+
+### Simple Effects: Efek Format di Setiap Platform
+
+*Simple effect* adalah efek satu faktor pada **satu taraf tertentu** faktor lain. Galat yang dipakai adalah MSE dari model lengkap.
+
+```{r}
+MSE <- MS[4]; df_E <- df_[4]
+simple <- t(sapply(levels(B), function(pl) {          # ulangi untuk tiap platform
+  y_v <- y[A == "Video" & B == pl]; y_g <- y[A == "Gambar" & B == pl]
+  selisih <- mean(y_v) - mean(y_g)
+  se <- sqrt(MSE * (1 / length(y_v) + 1 / length(y_g)))
+  t_ <- selisih / se
+  c(Selisih_Video_Gambar = selisih, t = t_,
+    p_value = 2 * pt(-abs(t_), df_E),
+    p_Bonferroni = min(1, 3 * 2 * pt(-abs(t_), df_E)))  # koreksi 3 uji
+}))
+kable(round(simple, 4), caption = "Simple effects format di setiap platform")
+```
+
+::: {.callout-tip title="Interpretasi: Simple Effects Iklan"}
+**Interpretasi:** Di **Instagram** selisih 0,276 tidak signifikan ($p_{Bonf}=0{,}55$). Di **TikTok** selisih 1,830 sangat signifikan. Di **YouTube** selisih 0,904 juga signifikan ($p_{Bonf}=0{,}0005$). Koreksi Bonferroni (dikali 3) dipakai karena ada tiga uji sekaligus, supaya risiko "alarm palsu" tidak membengkak.
+:::
+
+### Tukey HSD pada Kombinasi Sel
+
+```{r}
+tk_sel <- TukeyHSD(model_iklan, which = "format:platform")
+tk_tab <- as.data.frame(tk_sel$`format:platform`)
+kable(round(tk_tab[order(tk_tab$`p adj`), ][1:6, ], 4),
+      caption = "Enam pasangan sel dengan p adj terkecil")
+```
+
+::: {.callout-tip title="Interpretasi: Tukey HSD"}
+**Interpretasi:** **Video–TikTok** memiliki CTR tertinggi dan berbeda signifikan dari kelima kombinasi lainnya. Tanda `diff` mengikuti urutan nama: nilai negatif berarti kelompok pertama lebih rendah daripada kelompok kedua.
+:::
+
+::: {.callout-note title="Interpretasi Bab 6: Rekomendasi untuk Tim Pemasaran"}
+**Interpretasi:** Prioritaskan **video di TikTok**, dan video juga layak di YouTube. Di Instagram, belum ada bukti video lebih baik daripada gambar, sehingga biaya produksi video yang lebih mahal mungkin tidak sepadan. "Belum ada bukti" tidak sama dengan "pasti sama".
+:::
+
+## Asumsi dan Data Tidak Seimbang {#bab-7}
+
+### Asumsi
+
+| Asumsi | Arti | Cara memeriksa |
+|:--|:--|:--|
+| Independen | Observasi tidak saling memengaruhi | Desain pengumpulan data |
+| Normalitas | Residual kira-kira normal | QQ-plot |
+| Varians sama | Sebaran antarsel mirip | Residual vs fitted; rasio SD |
+
+```{r}
+cek_residual(model_iklan)
+```
+
+```{r}
+sd_sel <- tapply(y, list(A, B), sd)        # SD tiap sel
+round(max(sd_sel) / min(sd_sel), 2)        # rasio SD terbesar / terkecil
+```
+
+::: {.callout-tip title="Interpretasi: Asumsi Data Iklan"}
+**Interpretasi:** Titik QQ-plot mengikuti garis cukup baik, jadi normalitas residual masuk akal. Rasio SD sebesar 2,8 melebihi patokan praktis 2. Dengan hanya 5 data per sel, SD memang mudah naik-turun, tetapi hal ini sebaiknya **disebutkan sebagai keterbatasan**. Desain yang seimbang membantu ANOVA lebih tahan terhadap perbedaan varians.
+:::
+
+::: callout-important
+**Replikasi wajib untuk menguji interaksi.** Jika setiap sel hanya berisi satu data ($n=1$), df galat menjadi 0 sehingga interaksi tidak bisa dipisahkan dari galat.
+:::
+
+### Data Tidak Seimbang: Urutan Faktor Berpengaruh
+
+Pada desain tidak seimbang, `aov()` memakai **SS berurutan (Type I)**, sehingga hasil efek utama berubah bila urutan faktor ditukar.
+
+```{r}
+set.seed(1302)
+iklan_ts <- iklan[-sample(seq_len(nrow(iklan)), 7), ]   # buang 7 data acak
+table(iklan_ts$format, iklan_ts$platform)
+
+ss1 <- summary(aov(ctr ~ format * platform, data = iklan_ts))[[1]][1:2, "Sum Sq"]
+ss2 <- summary(aov(ctr ~ platform * format, data = iklan_ts))[[1]][c(2, 1), "Sum Sq"]
+hasil_urutan <- rbind("format ditulis dahulu" = ss1, "platform ditulis dahulu" = ss2)
+colnames(hasil_urutan) <- c("SS format", "SS platform")
+round(hasil_urutan, 4)
+```
+
+::: {.callout-note title="Interpretasi Bab 7: Asumsi dan Data Tidak Seimbang"}
+**Interpretasi:** Data yang sama menghasilkan SS format 5,89 atau 5,61 hanya karena urutan penulisan berbeda. Untuk data tidak seimbang, biasanya dipakai SS Type II atau III (misalnya `Anova()` dari paket `car`). Pelajarannya: **rancang studi seimbang** bila bisa, dan laporkan jenis SS yang dipakai.
+:::
+
+## Studi Kasus Komprehensif: Vitamin C dan Pertumbuhan Gigi {#bab-8}
+
+**Konteks:** dataset `ToothGrowth` mencatat panjang odontoblas (`len`, sel pembentuk gigi) pada 60 marmut yang menerima vitamin C melalui dua cara (`supp`: jus jeruk **OJ** atau asam askorbat **VC**) dalam tiga dosis (0,5; 1; 2 mg/hari). Setiap sel berisi 10 marmut: faktorial **2 × 3** seimbang.
+
+**Pertanyaan:** apakah cara pemberian dan dosis memengaruhi pertumbuhan, dan apakah pengaruh cara pemberian **bergantung** pada dosis?
+
+### Langkah 1: Eksplorasi
+
+```{r}
+tg <- ToothGrowth
+tg$dose <- factor(tg$dose)            # PENTING: dosis dijadikan faktor, bukan angka
+table(tg$supp, tg$dose)
+kable(round(tapply(tg$len, list(tg$supp, tg$dose), mean), 2),
+      caption = "Mean sel panjang odontoblas")
+```
+
+```{r}
+#| warning: false
+plot_ly(tg, x = ~dose, y = ~len, color = ~supp, colors = warna[1:2], type = "box") %>%
+  layout(boxmode = "group", title = list(text = "<b>Distribusi per Sel</b>"),
+         xaxis = list(title = "Dosis (mg/hari)"), yaxis = list(title = "Panjang"),
+         margin = list(t = 60))
+```
+
+```{r}
+plot_interaksi(tg$dose, tg$supp, tg$len, "Dosis (mg/hari)", "Rata-rata panjang", "Plot Interaksi")
+```
+
+::: {.callout-tip title="Interpretasi: Eksplorasi"}
+**Interpretasi:** Panjang odontoblas naik seiring dosis pada kedua cara. OJ unggul pada dosis 0,5 (13,23 vs 7,98) dan 1 (22,70 vs 16,77), tetapi pada dosis 2 keduanya hampir sama (26,06 vs 26,14). Garis yang menyempit lalu bertemu memberi dugaan interaksi.
+:::
+
+### Langkah 2: Two-Way ANOVA
+
+```{r}
+model_tg <- aov(len ~ supp * dose, data = tg)
+summary(model_tg)
+```
+
+```{r}
+ss_tg <- summary(model_tg)[[1]][["Sum Sq"]]
+round(setNames(ss_tg[1:3] / (ss_tg[1:3] + ss_tg[4]), c("supp", "dose", "supp:dose")), 3)
+```
+
+::: {.callout-tip title="Interpretasi: ANOVA ToothGrowth"}
+**Interpretasi:** Interaksi signifikan, $F(2,54)=4{,}11$, $p=0{,}022$, $\eta_p^2=0{,}132$. Efek dosis sangat besar ($F=92{,}0$, $\eta_p^2=0{,}773$). Efek cara pemberian juga signifikan ($F=15{,}57$, $p=0{,}0002$, $\eta_p^2=0{,}224$), tetapi harus dibaca bersama interaksinya.
+:::
+
+### Langkah 3: Asumsi
+
+```{r}
+cek_residual(model_tg)
+```
+
+```{r}
+sd_tg <- tapply(tg$len, list(tg$supp, tg$dose), sd)
+round(max(sd_tg) / min(sd_tg), 2)
+```
+
+::: {.callout-tip title="Interpretasi: Asumsi ToothGrowth"}
+**Interpretasi:** Titik QQ-plot umumnya dekat garis, dengan sedikit penyimpangan di ujung bawah. Rasio SD 1,91 masih di bawah 2. Jadi asumsi cukup terpenuhi.
+:::
+
+### Langkah 4: Simple Effects di Setiap Dosis
+
+```{r}
+MSE_tg <- summary(model_tg)[[1]][["Mean Sq"]][4]
+dfE_tg <- summary(model_tg)[[1]][["Df"]][4]
+simple_tg <- t(sapply(levels(tg$dose), function(ds) {
+  oj <- tg$len[tg$supp == "OJ" & tg$dose == ds]
+  vc <- tg$len[tg$supp == "VC" & tg$dose == ds]
+  se <- sqrt(MSE_tg * (1 / 10 + 1 / 10)); t_ <- (mean(oj) - mean(vc)) / se
+  c(Selisih_OJ_VC = mean(oj) - mean(vc), t = t_,
+    p_Bonferroni = min(1, 3 * 2 * pt(-abs(t_), dfE_tg)))
+}))
+kable(round(simple_tg, 4), caption = "Efek cara pemberian (OJ - VC) di setiap dosis")
+```
+
+### Pertanyaan Diskusi dan Jawaban
+
+**1. Apa hasil uji interaksi, dan apa artinya?**\
+Interaksi `supp:dose` signifikan ($p=0{,}0219$). Keunggulan jus jeruk tidak sama di setiap dosis.
+
+**2. Bagaimana menafsirkan efek utama?**\
+Efek dosis sangat besar. Efek cara pemberian signifikan, tetapi pernyataan "OJ lebih baik" harus diberi syarat dosis.
+
+**3. Apa kesimpulan *simple effects*?**\
+Pada dosis 0,5 ($p_{Bonf}=0{,}0063$) dan 1 mg ($p_{Bonf}=0{,}0018$), OJ lebih tinggi daripada VC. Pada dosis 2 mg selisihnya hanya $-0{,}08$ dan tidak signifikan.
+
+**4. Rekomendasi praktis?**\
+Untuk dosis rendah sampai sedang, pilih jus jeruk. Pada dosis tinggi, pilihan bisa didasarkan pada biaya atau kemudahan.
+
+::: {.callout-note title="Interpretasi Bab 8: Studi Kasus"}
+**Interpretasi:** Alur lengkapnya: eksplorasi, ANOVA, cek asumsi, lalu uji lanjut. Kesimpulan yang baik menyebut **pada kondisi apa** suatu efek berlaku. Data ini berasal dari marmut, jadi jangan langsung digeneralisasi ke manusia.
+:::
+
+## Latihan Mandiri {#bab-9}
+
+### Latihan Utama: `warpbreaks`
+
+`warpbreaks` mencatat jumlah benang putus (`breaks`) untuk dua jenis wol (A, B) dan tiga tegangan (L = rendah, M = sedang, H = tinggi), masing-masing 9 ulangan.
+
+#### Tugas 1: Periksa desain dan buat tabel mean sel
+
+```{r}
+table(warpbreaks$wool, warpbreaks$tension)
+round(tapply(warpbreaks$breaks, list(warpbreaks$wool, warpbreaks$tension), mean), 2)
+```
+
+**Jawaban:** desain seimbang 2 × 3 dengan 9 data per sel. Mean tertinggi ada pada wol A tegangan rendah (44,56), terendah pada wol B tegangan tinggi (18,78).
+
+#### Tugas 2: Plot interaksi
+
+```{r}
+plot_interaksi(warpbreaks$tension, warpbreaks$wool, warpbreaks$breaks,
+               "Tegangan", "Rata-rata benang putus", "Plot Interaksi: Wol x Tegangan")
+```
+
+**Jawaban:** garis tidak sejajar. Pada tegangan rendah wol A jauh lebih sering putus, sedangkan pada tegangan sedang wol B sedikit lebih sering. Ada indikasi interaksi.
+
+#### Tugas 3: Two-Way ANOVA dan $\eta_p^2$
+
+```{r}
+model_wb <- aov(breaks ~ wool * tension, data = warpbreaks)
+summary(model_wb)
+ss_wb <- summary(model_wb)[[1]][["Sum Sq"]]
+round(setNames(ss_wb[1:3] / (ss_wb[1:3] + ss_wb[4]), c("wool", "tension", "wool:tension")), 3)
+```
+
+**Jawaban:** interaksi signifikan ($p=0{,}021$, $\eta_p^2=0{,}149$) dan tegangan signifikan ($p=0{,}0007$, $\eta_p^2=0{,}261$). Efek utama wol tidak signifikan pada 5% ($p=0{,}058$), tetapi ini **bukan** berarti wol tidak berperan, karena ada interaksi.
+
+#### Tugas 4: Periksa asumsi
+
+```{r}
+cek_residual(model_wb)
+sd_wb <- tapply(warpbreaks$breaks, list(warpbreaks$wool, warpbreaks$tension), sd)
+round(max(sd_wb) / min(sd_wb), 2)
+```
+
+**Jawaban:** residual agak menjulur ke kanan dan sebarannya membesar pada nilai *fitted* besar (khas data hitungan). Rasio SD 3,7 melebihi 2, jadi hasil perlu dikonfirmasi dengan transformasi.
+
+#### Tugas 5: Tukey HSD tegangan di setiap jenis wol
+
+```{r}
+tk_wb <- TukeyHSD(model_wb, which = "wool:tension")
+round(tk_wb$`wool:tension`[c("A:M-A:L", "A:H-A:L", "A:H-A:M",
+                             "B:M-B:L", "B:H-B:L", "B:H-B:M"), ], 4)
+```
+
+**Jawaban:** pada wol A, tegangan sedang atau tinggi menurunkan benang putus secara signifikan dibanding rendah ($p=0{,}003$ dan $0{,}004$). Pada wol B tidak ada pasangan tegangan yang berbeda signifikan.
+
+#### Tugas 6 (Tantangan): Transformasi log
+
+```{r}
+summary(aov(log(breaks) ~ wool * tension, data = warpbreaks))
+```
+
+**Jawaban:** tegangan tetap signifikan ($p=0{,}0012$) dan interaksi masih signifikan tipis ($p=0{,}047$). Temuan bertahan, tetapi bukti interaksi tidak sekuat pada skala asli.
+
+::: {.callout-tip title="Interpretasi: Latihan Utama warpbreaks"}
+**Interpretasi:** Saran praktisnya: pengaruh tegangan bergantung pada jenis wol. Untuk wol A hindari tegangan rendah. Untuk wol B, data belum cukup untuk menyatakan tegangan mana yang lebih baik. Laporkan juga bahwa *p-value* interaksi dekat dengan batas setelah transformasi.
+:::
+
+### Latihan Tambahan (Self-Check)
+
+**Soal A.** Desain faktorial 3 × 4 dengan 5 ulangan per sel. Tentukan df setiap sumber variasi.
+
+```{r}
+#| eval: false
+# Kunci: A = 2 ; B = 3 ; AxB = 6 ; Residual = 3 x 4 x (5 - 1) = 48 ; Total = 59
+```
+
+**Soal B.** SSA = 120 (df 1), SSB = 300 (df 2), SSAB = 90 (df 2), SSE = 540 (df 24). Hitung MS, F, dan *p-value*.
+
+```{r}
+#| eval: false
+# Kunci jawaban:
+mse <- 540 / 24                                       # 22.5
+f   <- c(A = 120/1, B = 300/2, AB = 90/2) / mse       # 5.33, 6.67, 2.00
+round(1 - pf(f, c(1, 2, 2), 24), 4)                   # 0.0299, 0.0050, 0.1573
+# Interaksi tidak signifikan -> efek utama A dan B ditafsirkan langsung
+```
+
+**Soal C.** Mean sel: A1B1 = 10, A1B2 = 20, A2B1 = 20, A2B2 = 10. Adakah efek utama dan interaksi?
+
+```{r}
+#| eval: false
+# Kunci: mean A1 = A2 = 15 ; mean B1 = B2 = 15 -> efek utama NOL
+# Garis bersilangan sempurna -> interaksi sangat kuat
+```
+
+**Soal D.** Mengapa satu observasi per sel tidak bisa menguji interaksi?
+
+```{r}
+#| eval: false
+# Kunci: setiap data = mean selnya, SSE = 0 dan df galat = ab(n - 1) = 0.
+# Interaksi dan galat tercampur menjadi satu.
+```
+
+::: {.callout-note title="Interpretasi Bab 9: Latihan Mandiri"}
+**Interpretasi:** Kalau kamu bisa membaca plot, menjalankan `aov()`, mengecek asumsi, lalu menulis kesimpulan bersyarat tanpa melihat kunci, inti Two-Way ANOVA sudah kamu kuasai.
+:::
+
+## Kesalahan Umum dalam Two-Way ANOVA {#bab-10}
+
+1. Menjalankan dua One-Way ANOVA terpisah, sehingga interaksi tidak pernah diuji.
+2. Menafsirkan efek utama sebelum memeriksa interaksi.
+3. Memakai `A + B` padahal pertanyaannya menyangkut interaksi; gunakan `A * B`.
+4. Membiarkan dosis sebagai angka, sehingga `aov()` menganggapnya satu prediktor linear; ubah dengan `factor()`.
+5. Menyimpulkan interaksi hanya dari garis yang sedikit tidak sejajar tanpa uji.
+6. Menguji interaksi tanpa replikasi.
+7. Mengabaikan urutan faktor pada data tidak seimbang.
+8. Melakukan uji lanjut tanpa koreksi; gunakan Tukey atau Bonferroni.
+9. Hanya melaporkan *p-value*; sertakan mean sel, plot, dan $\eta_p^2$.
+
+## Cheat Sheet: Fungsi R yang Digunakan {#bab-11}
+
+| Fungsi | Kegunaan |
+|:--|:--|
+| `expand.grid()` | Membuat semua kombinasi taraf faktor |
+| `factor()` | Mengubah angka menjadi faktor |
+| `table(A, B)` | Memeriksa ukuran tiap sel |
+| `tapply(y, list(A, B), mean)` | Tabel mean sel |
+| `interaction.plot(B, A, y)` | Plot interaksi bawaan base R |
+| `aov(y ~ A * B)` | ANOVA dengan interaksi |
+| `aov(y ~ A + B)` | ANOVA tanpa interaksi |
+| `summary(model)` | Tabel ANOVA |
+| `TukeyHSD(model, which = "A:B")` | Tukey pada kombinasi sel |
+| `residuals()`, `fitted()` | Memeriksa asumsi |
+| `outer(x, y)` | Membangun matriks untuk SS interaksi |
+
+### Contoh Kalimat Pelaporan
+
+> "Two-Way ANOVA menunjukkan interaksi signifikan antara cara pemberian dan dosis, $F(2,54)=4{,}11$, $p=0{,}022$, $\eta_p^2=0{,}13$. Jus jeruk menghasilkan odontoblas lebih panjang pada dosis 0,5 dan 1 mg/hari, tetapi tidak pada 2 mg/hari."
+
+## Glosarium Istilah {#bab-12}
+
+| Istilah | Definisi Singkat |
+|:--|:--|
+| Two-Way ANOVA | ANOVA dengan dua faktor dan satu variabel dependen |
+| Desain Faktorial | Setiap taraf satu faktor dikombinasikan dengan setiap taraf faktor lain |
+| Sel | Satu kombinasi taraf dua faktor |
+| Replikasi | Banyaknya observasi per sel |
+| Desain Seimbang | Semua sel berukuran sama |
+| Mean Marginal | Rata-rata satu taraf faktor atas semua taraf faktor lain |
+| Efek Utama | Pengaruh rata-rata satu faktor |
+| Efek Interaksi | Efek satu faktor bergantung pada taraf faktor lain |
+| Plot Interaksi | Grafik mean sel untuk melihat kesejajaran garis |
+| Simple Effects | Efek satu faktor pada satu taraf faktor lain |
+| SSAB | Jumlah kuadrat interaksi |
+| MSE | Rata-rata kuadrat galat |
+| Partial Eta Squared | $SS_{efek}/(SS_{efek}+SSE)$ |
+| SS Type I | SS yang dihitung sesuai urutan faktor dalam formula |
+
+## Rangkuman dan Kesimpulan {#bab-13}
+
+1. Two-Way ANOVA menguji **tiga hipotesis**: efek A, efek B, dan interaksi A × B.
+2. **Interaksi** berarti efek satu faktor bergantung pada taraf faktor lain.
+3. Dekomposisi: $SST = SSA + SSB + SSAB + SSE$, dan $F = MS_{efek}/MSE$.
+4. **Tafsirkan interaksi dahulu**. Jika signifikan, jelaskan dengan *simple effects* atau Tukey.
+5. Replikasi diperlukan untuk menguji interaksi; desain seimbang menghindari masalah urutan faktor.
+
+**Jembatan ke sesi berikutnya:** Two-Way ANOVA menangani beberapa faktor tetapi hanya satu variabel dependen. Bila beberapa respons diukur sekaligus (waktu penyelesaian, skor kepuasan, jumlah kesalahan), Pertemuan 14 memperkenalkan **MANOVA**.
+
+## Referensi Pendukung {#bab-14}
+
+- Modul/slide perkuliahan "Introduction to Statistics (SDT-11012)", Pertemuan 13: Two-Way ANOVA.
+- Montgomery, D. C. *Design and Analysis of Experiments*. Wiley (bab *Introduction to Factorial Designs*).
+- Dokumentasi resmi R: `?aov`, `?interaction.plot`, `?TukeyHSD`, `?ToothGrowth`, `?warpbreaks`.
+
+
+```{=html}
+<script>window.bttModul = "13";</script>
+```
+
+{{< include /_btt/btt.qmd >}}

@@ -568,3 +568,311 @@ html:has(#quarto-sidebar .sidebar-item:nth-child(even)
   --img-itsb:     url("data:image/png;base64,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");
   --img-maskot:   none;   /* ganti "none" dengan url("data:image/png;base64,...") bila maskot sudah ada */
 }
+
+/* TEMA PLUS: dimuat SETELAH CSS merah utama. Hapus dari _quarto.yml untuk kembali. */
+:root { --aksen:#F2B84B; --kartu:#FFFCFB; --bayang:0 6px 18px rgba(110,16,16,.12); }
+html { scroll-behavior:smooth; }
+
+/* rapikan teks: judul, daftar, tabel rata kiri */
+h1,h2,h3,h4,li,td,th,#quarto-sidebar,#quarto-margin-sidebar { text-align:left; }
+
+/* ---- Banner judul bab ---- */
+#title-block-header .quarto-title {
+  color:#fff; padding:34px 30px; border-radius:18px; box-shadow:0 12px 28px rgba(110,16,16,.28);
+  background:linear-gradient(135deg,#B01E1E,#5A0D0D);
+}
+#title-block-header h1.title { color:#fff; border:0; margin:0; }
+#title-block-header h1.title .header-section-number,
+#title-block-header h1.title .chapter-number { color:#fff; }
+#title-block-header h1.title::after {
+  content:""; display:block; width:54px; height:4px; margin-top:12px;
+  border-radius:4px; background:var(--aksen);
+}
+@media (max-width:767px) {
+  #title-block-header .quarto-title { padding:22px 18px; }
+}
+
+/* ---- Judul bagian ---- */
+main section.level2 > h2 {
+  background:var(--kartu); border:0; border-left:5px solid #B01E1E; border-radius:10px;
+  padding:14px 18px; box-shadow:var(--bayang); transition:transform .2s, box-shadow .2s;
+}
+main section.level2 > h2:hover { transform:translateX(4px); box-shadow:0 10px 24px rgba(110,16,16,.2); }
+main section.level3 > h3 { border-left:3px solid var(--aksen); padding-left:12px; }
+
+/* ---- Tabel terang dan bersih ---- */
+main table { background-color:var(--kartu) !important; padding:0; box-shadow:var(--bayang); }
+main table td, main table tr, main table th { color:#3A0D0D !important; }
+main table thead th { background-color:#8E1B1B !important; color:#fff !important; padding:10px 14px; }
+main table tbody td { padding:10px 14px; border-bottom:1px solid #F5C2C2 !important; }
+main table tbody tr:nth-child(even) { background-color:#FEF4F3 !important; }
+main table tbody tr:hover { background-color:#FBE4E4 !important; }
+
+/* ---- Kode, gambar, callout ---- */
+main pre { box-shadow:var(--bayang); transition:border-left-width .15s; }
+main pre:hover { border-left-width:8px; }
+main .callout { border-radius:12px; box-shadow:var(--bayang); background:var(--kartu); }
+main .cell-output-display img { border-radius:12px; box-shadow:var(--bayang); }
+
+/* ---- Menu kiri bergaya kartu ---- */
+#quarto-sidebar .sidebar-item-container .sidebar-link {
+  display:block; width:100%; padding:9px 12px; margin:4px 0; border-radius:10px;
+  background:rgba(255,255,255,.10); transition:transform .18s, background .18s;
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link:hover { transform:translateX(5px); }
+#quarto-sidebar .sidebar-item-container .sidebar-link.active {
+  background:#fff; border-left:5px solid var(--aksen); box-shadow:0 6px 14px rgba(0,0,0,.25);
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link.active,
+#quarto-sidebar .sidebar-item-container .sidebar-link.active * { color:#6E1010 !important; }
+
+/* ---- Kartu Daftar Isi kanan ---- */
+#quarto-margin-sidebar #TOC {
+  background:var(--kartu) !important; border-radius:14px; box-shadow:var(--bayang);
+  padding:0 8px 10px; overflow:hidden;
+}
+#quarto-margin-sidebar #toc-title {
+  color:#fff; background:#8E1B1B; margin:0 -8px 8px; padding:12px 16px;
+  border-bottom:3px solid var(--aksen);
+}
+#quarto-margin-sidebar #TOC ul { border:0; padding-left:0; }
+#quarto-margin-sidebar #TOC ul ul { padding-left:14px; }
+#quarto-margin-sidebar #TOC .nav-link {
+  border:0 !important; border-radius:9px; padding:6px 8px; margin:2px 0; transition:background .18s, padding .18s;
+}
+#quarto-margin-sidebar #TOC .nav-link:hover { background:#FBE4E4; padding-left:13px; }
+#quarto-margin-sidebar #TOC .header-section-number {
+  display:inline-block; background:#FBE4E4; border-radius:6px; padding:0 7px; margin-right:6px;
+}
+#quarto-margin-sidebar #TOC .nav-link.active { background:#8E1B1B; color:#fff !important; }
+#quarto-margin-sidebar #TOC .nav-link.active .header-section-number { background:#fff; color:#8E1B1B; }
+
+/* ---- Garis progres baca (browser yang mendukung) ---- */
+@supports (animation-timeline: scroll()) {
+  body::after {
+    content:""; position:fixed; top:0; left:0; width:100%; height:4px; z-index:10000;
+    background:linear-gradient(90deg,#B01E1E,var(--aksen)); transform-origin:left;
+    animation:progres linear; animation-timeline:scroll(root);
+  }
+  @keyframes progres { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
+}
+
+/* ---- Kotak bercahaya untuk logo Sains Data dan ITSB ---- */
+#quarto-sidebar .sidebar-header::after {
+  box-sizing:border-box; top:12px; left:14px; right:14px; height:74px; padding:9px 12px;
+  background-color:#fff; background-origin:content-box;
+  border:2px solid var(--aksen); border-radius:14px;
+  box-shadow:0 0 10px rgba(255,255,255,.75), 0 0 22px rgba(242,184,75,.65);
+  animation:cahaya 2.8s ease-in-out infinite alternate;
+}
+@keyframes cahaya {
+  to { box-shadow:0 0 14px rgba(255,255,255,.95), 0 0 32px rgba(242,184,75,.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-sidebar .sidebar-header::after { animation:none; }
+}
+
+/* ---- Bentuk dekoratif pada bidang merah ---- */
+#title-block-header .quarto-title {
+  position:relative; overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(circle at 94% 8%, rgba(255,255,255,.14) 0 90px, transparent 91px),
+    radial-gradient(circle at 82% 105%, rgba(242,184,75,.22) 0 70px, transparent 71px),
+    radial-gradient(circle at 100% 75%, transparent 0 95px, rgba(255,255,255,.18) 96px 99px, transparent 100px),
+    linear-gradient(135deg,#B01E1E,#5A0D0D);
+  background-repeat:no-repeat;
+}
+/* dua bentuk yang melayang pelan */
+#title-block-header .quarto-title::before,
+#title-block-header .quarto-title::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  animation:layang 6s ease-in-out infinite alternate;
+}
+#title-block-header .quarto-title::before {
+  right:70px; top:45%; width:54px; height:54px; border-radius:12px;
+  border:3px solid rgba(242,184,75,.65); rotate:45deg;
+}
+#title-block-header .quarto-title::after {
+  right:210px; bottom:22px; width:26px; height:26px; border-radius:50%;
+  background:rgba(255,255,255,.22); animation-delay:-3s;
+}
+@keyframes layang { to { translate:0 -12px; } }
+
+#quarto-sidebar {
+  background:
+    radial-gradient(circle at 0% 22%, rgba(255,255,255,.12) 0 85px, transparent 86px),
+    radial-gradient(circle at 105% 48%, transparent 0 60px, rgba(242,184,75,.35) 61px 64px, transparent 65px),
+    radial-gradient(circle at 100% 82%, rgba(242,184,75,.16) 0 100px, transparent 101px),
+    radial-gradient(circle at 8% 96%, rgba(255,255,255,.10) 0 70px, transparent 71px),
+    var(--sidebar-gradient) !important;
+}
+@media (max-width:767px) {
+  #title-block-header .quarto-title::before,
+  #title-block-header .quarto-title::after { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #title-block-header .quarto-title::before,
+  #title-block-header .quarto-title::after { animation:none; }
+}
+
+
+/* TEMA PLUS: dimuat SETELAH CSS merah utama. Hapus dari _quarto.yml untuk kembali. */
+:root { --aksen:#F2B84B; --kartu:#FFFCFB; --bayang:0 6px 18px rgba(110,16,16,.12); }
+html { scroll-behavior:smooth; }
+
+/* rapikan teks: judul, daftar, tabel rata kiri */
+h1,h2,h3,h4,li,td,th,#quarto-sidebar,#quarto-margin-sidebar { text-align:left; }
+
+/* ---- Banner judul bab ---- */
+#title-block-header .quarto-title {
+  color:#fff; padding:34px 30px; border-radius:18px; box-shadow:0 12px 28px rgba(110,16,16,.28);
+  background:linear-gradient(135deg,#B01E1E,#5A0D0D);
+}
+#title-block-header h1.title { color:#fff; border:0; margin:0; }
+#title-block-header h1.title .header-section-number,
+#title-block-header h1.title .chapter-number { color:#fff; }
+#title-block-header h1.title::after {
+  content:""; display:block; width:54px; height:4px; margin-top:12px;
+  border-radius:4px; background:var(--aksen);
+}
+@media (max-width:767px) {
+  #title-block-header .quarto-title { padding:22px 18px; }
+}
+
+/* ---- Judul bagian ---- */
+main section.level2 > h2 {
+  background:var(--kartu); border:0; border-left:5px solid #B01E1E; border-radius:10px;
+  padding:14px 18px; box-shadow:var(--bayang); transition:transform .2s, box-shadow .2s;
+}
+main section.level2 > h2:hover { transform:translateX(4px); box-shadow:0 10px 24px rgba(110,16,16,.2); }
+main section.level3 > h3 { border-left:3px solid var(--aksen); padding-left:12px; }
+
+/* ---- Tabel terang dan bersih ---- */
+main table { background-color:var(--kartu) !important; padding:0; box-shadow:var(--bayang); }
+main table td, main table tr, main table th { color:#3A0D0D !important; }
+main table thead th { background-color:#8E1B1B !important; color:#fff !important; padding:10px 14px; }
+main table tbody td { padding:10px 14px; border-bottom:1px solid #F5C2C2 !important; }
+main table tbody tr:nth-child(even) { background-color:#FEF4F3 !important; }
+main table tbody tr:hover { background-color:#FBE4E4 !important; }
+
+/* ---- Kode, gambar, callout ---- */
+main pre { box-shadow:var(--bayang); transition:border-left-width .15s; }
+main pre:hover { border-left-width:8px; }
+main .callout { border-radius:12px; box-shadow:var(--bayang); background:var(--kartu); }
+main .cell-output-display img { border-radius:12px; box-shadow:var(--bayang); }
+
+/* ---- Menu kiri bergaya kartu ---- */
+#quarto-sidebar .sidebar-item-container .sidebar-link {
+  display:block; width:100%; padding:9px 12px; margin:4px 0; border-radius:10px;
+  background:rgba(255,255,255,.10); transition:transform .18s, background .18s;
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link:hover { transform:translateX(5px); }
+#quarto-sidebar .sidebar-item-container .sidebar-link.active {
+  background:#fff; border-left:5px solid var(--aksen); box-shadow:0 6px 14px rgba(0,0,0,.25);
+}
+#quarto-sidebar .sidebar-item-container .sidebar-link.active,
+#quarto-sidebar .sidebar-item-container .sidebar-link.active * { color:#6E1010 !important; }
+
+/* ---- Kartu Daftar Isi kanan ---- */
+#quarto-margin-sidebar #TOC {
+  background:var(--kartu) !important; border-radius:14px; box-shadow:var(--bayang);
+  padding:0 8px 10px; overflow:hidden;
+}
+#quarto-margin-sidebar #toc-title {
+  color:#fff; background:#8E1B1B; margin:0 -8px 8px; padding:12px 16px;
+  border-bottom:3px solid var(--aksen);
+}
+#quarto-margin-sidebar #TOC ul { border:0; padding-left:0; }
+#quarto-margin-sidebar #TOC ul ul { padding-left:14px; }
+#quarto-margin-sidebar #TOC .nav-link {
+  border:0 !important; border-radius:9px; padding:6px 8px; margin:2px 0; transition:background .18s, padding .18s;
+}
+#quarto-margin-sidebar #TOC .nav-link:hover { background:#FBE4E4; padding-left:13px; }
+#quarto-margin-sidebar #TOC .header-section-number {
+  display:inline-block; background:#FBE4E4; border-radius:6px; padding:0 7px; margin-right:6px;
+}
+#quarto-margin-sidebar #TOC .nav-link.active { background:#8E1B1B; color:#fff !important; }
+#quarto-margin-sidebar #TOC .nav-link.active .header-section-number { background:#fff; color:#8E1B1B; }
+
+/* ---- Garis progres baca (browser yang mendukung) ---- */
+@supports (animation-timeline: scroll()) {
+  body::after {
+    content:""; position:fixed; top:0; left:0; width:100%; height:4px; z-index:10000;
+    background:linear-gradient(90deg,#B01E1E,var(--aksen)); transform-origin:left;
+    animation:progres linear; animation-timeline:scroll(root);
+  }
+  @keyframes progres { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none !important; }
+}
+
+/* ---- Kotak bercahaya untuk logo Sains Data dan ITSB ---- */
+#quarto-sidebar .sidebar-header::after {
+  box-sizing:border-box; top:12px; left:14px; right:14px; height:74px; padding:9px 12px;
+  background-color:#fff; background-origin:content-box;
+  border:2px solid var(--aksen); border-radius:14px;
+  box-shadow:0 0 10px rgba(255,255,255,.75), 0 0 22px rgba(242,184,75,.65);
+  animation:cahaya 2.8s ease-in-out infinite alternate;
+}
+@keyframes cahaya {
+  to { box-shadow:0 0 14px rgba(255,255,255,.95), 0 0 32px rgba(242,184,75,.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-sidebar .sidebar-header::after { animation:none; }
+}
+
+/* ---- Bentuk dekoratif pada bidang merah ---- */
+#title-block-header .quarto-title {
+  position:relative; overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(circle at 94% 8%, rgba(255,255,255,.14) 0 90px, transparent 91px),
+    radial-gradient(circle at 82% 105%, rgba(242,184,75,.22) 0 70px, transparent 71px),
+    radial-gradient(circle at 100% 75%, transparent 0 95px, rgba(255,255,255,.18) 96px 99px, transparent 100px),
+    linear-gradient(135deg,#B01E1E,#5A0D0D);
+  background-repeat:no-repeat;
+}
+/* dua bentuk yang melayang pelan */
+#title-block-header .quarto-title::before,
+#title-block-header .quarto-title::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  animation:layang 6s ease-in-out infinite alternate;
+}
+#title-block-header .quarto-title::before {
+  right:70px; top:45%; width:54px; height:54px; border-radius:12px;
+  border:3px solid rgba(242,184,75,.65); rotate:45deg;
+}
+#title-block-header .quarto-title::after {
+  right:210px; bottom:22px; width:26px; height:26px; border-radius:50%;
+  background:rgba(255,255,255,.22); animation-delay:-3s;
+}
+@keyframes layang { to { translate:0 -12px; } }
+
+#quarto-sidebar {
+  background:
+    radial-gradient(circle at 0% 22%, rgba(255,255,255,.12) 0 85px, transparent 86px),
+    radial-gradient(circle at 105% 48%, transparent 0 60px, rgba(242,184,75,.35) 61px 64px, transparent 65px),
+    radial-gradient(circle at 100% 82%, rgba(242,184,75,.16) 0 100px, transparent 101px),
+    radial-gradient(circle at 8% 96%, rgba(255,255,255,.10) 0 70px, transparent 71px),
+    var(--sidebar-gradient) !important;
+}
+@media (max-width:767px) {
+  #title-block-header .quarto-title::before,
+  #title-block-header .quarto-title::after { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #title-block-header .quarto-title::before,
+  #title-block-header .quarto-title::after { animation:none; }
+}
+
+/* ---- Nama penulis di cover: rata tengah ---- */
+main h3.zoom-text {
+  text-align:center !important; border-left:0 !important; padding-left:0 !important;
+}

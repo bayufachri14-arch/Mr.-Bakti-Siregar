@@ -28,7 +28,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -193,7 +213,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapters/P13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">P13</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Praktikum P13: Two-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -266,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Diterbitkan</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">10 Desember 2026</p>
+      <p class="date">18 Desember 2026</p>
     </div>
   </div>
   
@@ -283,7 +303,7 @@ ul.task-list li input[type="checkbox"] {
 <h1 class="unnumbered">Kata Pengantar</h1><p><img src="images/Cover.png" title="Introduction to Statistics (SDT-11012)" class="quarto-cover-image nolightbox img-fluid"></p>
 <p>Puji syukur ke hadirat Tuhan Yang Maha Esa atas selesainya eBook <strong>“Praktikum Introduction to Statistics”</strong> ini. Buku ini ditulis untuk menemani mahasiswa Data Science, dan siapa pun yang ingin belajar statistika, agar tidak hanya memahami konsepnya tetapi juga terbiasa mengolah data dengan bahasa R.</p>
 <p>Statistika kerap dianggap sebagai deretan rumus yang sulit dihafal. Padahal, pada intinya statistika adalah cara berpikir untuk menarik kesimpulan dari data yang terbatas. Karena itu, setiap pembahasan dalam buku ini dipadukan dengan kode R, simulasi, grafik, dan kasus nyata, sehingga pembaca dapat menyaksikan sendiri bagaimana sebuah konsep bekerja, bukan sekadar menerimanya.</p>
-<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <span class="citation" data-cites="efron1993"><a href="#ref-efron1993" role="doc-biblioref"><strong>efron1993?</strong></a></span>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>.</p>
+<p>Buku ini disusun dengan Quarto, sehingga narasi, kode, tabel, dan grafik menyatu dalam satu dokumen yang bisa dijalankan ulang kapan saja. Untuk mengutip pustaka, cukup ketik <span class="citation" data-cites="efron1993"><a href="references/referensi.html#ref-efron1993" role="doc-biblioref">[1]</a></span>, yaitu kunci entri yang tersimpan di <code>referensi/referensi.bib</code>.</p>
 <p>Alur belajarnya disusun dari yang paling mendasar menuju yang lebih lanjut. Pembaca memulai dari jenis data dan cara menyajikannya, lalu melangkah ke ukuran pemusatan dan persebaran, distribusi sampling beserta teorema limit pusat, estimasi dan interval kepercayaan, hingga berakhir pada uji hipotesis. Di setiap bab tersedia latihan mandiri, rangkuman kesalahan yang sering terjadi, daftar fungsi R, dan glosarium istilah.</p>
 <p>Tidak diperlukan bekal khusus untuk memulai. Pembaca yang baru mengenal statistika inferensial maupun Quarto tetap dapat mengikutinya langkah demi langkah, sebab semua contoh dirancang agar hasilnya dapat direproduksi dan diperiksa kembali oleh siapa saja.</p>
 <p>Harapan saya, buku ini membantu menumbuhkan kepekaan terhadap data, kebiasaan berpikir kritis, dan cara menulis laporan analisis yang rapi. Saya juga mengajak pembaca untuk mencoba sendiri: ubah nilai <code>set.seed</code>, ganti ukuran sampel, lalu perhatikan apa yang berubah pada hasilnya.</p>
@@ -333,6 +353,7 @@ Foto Bakti Siregar, M.Sc., CDS
 <h2 class="anchored" data-anchor-id="masukan-saran">Masukan &amp; Saran</h2>
 <p>Setiap masukan dan tanggapan dari Anda sangat berharga bagi kami untuk menyempurnakan Ebook Quarto Template ini di masa mendatang. Bagi pembaca atau pengguna yang ingin menyampaikan saran maupun kritik, silakan menghubungi kami melalui kontak berikut!</p>
 <p><strong>Email:</strong> bayufachri14@gmail.com</p>
+<script>window.bttModul = "P09";</script>
 <style>
 .btt-box { display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:18px; }
 .btt-robot { width:90px; height:auto; }
@@ -359,7 +380,8 @@ window.addEventListener("load", function () {
     '<button type="button" class="btt-btn btt-auto">&#9654; Scroll Otomatis</button>' +
     '<label class="btt-speed">Kecepatan: <b>60</b> px/detik' +
     '<input type="range" min="20" max="400" step="10" value="60"></label>' +
-    '<span class="btt-badge">SDT-11012 &bull; Modul P09</span>';
+    '<span class="btt-badge">SDT-11012' +
+    (window.bttModul ? ' &bull; Modul ' + window.bttModul : '') + '</span>';
 
   var auto = box.querySelector(".btt-auto");
   var slider = box.querySelector("input");
@@ -559,6 +581,11 @@ window.bttText = function (el) {
 </script>
 
 
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-efron1993" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">B. Efron dan R. J. Tibshirani, <em>An Introduction to the Bootstrap</em>. New York: Chapman &amp; Hall, 1993.</div>
+</div>
+</div>
 </section>
 </section>
 

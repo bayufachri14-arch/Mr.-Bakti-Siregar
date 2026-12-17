@@ -1,0 +1,86 @@
+```{=html}
+<style>
+.di-wrap{margin:30px 0;font-size:.92rem}
+.di-bar{height:10px;background:#FADBD8;border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.di-bar span{display:block;height:100%;width:0;background:#8B0000;transition:width .4s}
+.di-book{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.di-page{background:#fffaf7;color:#3a0d0d;border:1px solid #F5C2C2;border-top:8px solid #8B0000;
+  border-radius:6px 16px 16px 6px;padding:16px 18px;box-shadow:0 8px 20px rgba(110,16,16,.14);
+  display:flex;flex-direction:column}
+.di-page h4{margin:0 0 4px;color:#7f0000}
+.di-row{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed #e8b4b4}
+.di-row a{color:#3a0d0d;text-decoration:none;flex:1}
+.di-row a:hover{color:#b30000;text-decoration:underline}
+.di-row b{color:#8B0000;min-width:24px}
+.di-tag{font-size:.68rem;background:#FADBD8;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.di-no{margin-top:auto;padding-top:10px;text-align:center;font-size:.75rem;color:#8A6464}
+@media print{.di-page{break-inside:avoid}.di-page:first-child{break-after:page}}
+</style>
+<div class="di-wrap">
+  <h3 class="unlisted" style="text-align:center;color:#7f0000;">Daftar Isi Interaktif</h3>
+  <p style="text-align:center;margin:0;">Klik judul untuk lompat ke bab. Centang bab yang sudah dibaca.</p>
+  <p style="text-align:center;margin:4px 0;"><b class="di-info"></b></p>
+  <div class="di-bar"><span></span></div>
+  <div class="di-book"></div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var wrap = document.querySelector(".di-wrap");
+  var area = "#quarto-document-content ";
+  function ambil(n) {
+    return Array.from(document.querySelectorAll(area + "section.level" + n))
+      .filter(function (s) { return s.id && !s.classList.contains("unlisted"); });
+  }
+  // pakai heading "#" bila ada lebih dari satu, selain itu heading "##"
+  var bab = ambil(1);
+  if (bab.length < 2) bab = ambil(2);
+  if (!bab.length) { wrap.style.display = "none"; return; }
+
+  var kunci = "daftar-isi:" + location.pathname, simpan = {};
+  try { simpan = JSON.parse(localStorage.getItem(kunci)) || {}; } catch (e) {}
+
+  function el(tag, kelas, teks) {
+    var x = document.createElement(tag);
+    if (kelas) x.className = kelas;
+    if (teks) x.textContent = teks;
+    return x;
+  }
+
+  var buku = wrap.querySelector(".di-book"), cek = [];
+  var separuh = Math.ceil(bab.length / 2), halaman;
+
+  bab.forEach(function (s, i) {
+    if (i === 0 || i === separuh) {
+      var no = i === 0 ? 1 : 2;
+      halaman = el("div", "di-page");
+      halaman.appendChild(el("h4", "unlisted", "Halaman " + no));
+      halaman.appendChild(el("div", "di-no", "— " + no + " —"));
+      buku.appendChild(halaman);
+    }
+    var h = s.querySelector("h1, h2").cloneNode(true);
+    h.querySelectorAll(".header-section-number, .anchorjs-link").forEach(function (x) { x.remove(); });
+
+    var baris = el("div", "di-row");
+    var box = el("input"); box.type = "checkbox"; box.checked = !!simpan[s.id];
+    var link = el("a", "", h.textContent.trim().replace(/^\d+[.)]\s+/, ""));
+    link.href = "#" + s.id;
+    baris.appendChild(box);
+    baris.appendChild(el("b", "", String(i + 1)));
+    baris.appendChild(link);
+    if (s.dataset.tag) baris.appendChild(el("span", "di-tag", s.dataset.tag));
+    halaman.insertBefore(baris, halaman.lastChild);
+    cek.push({ box: box, id: s.id });
+  });
+
+  function perbarui() {
+    var n = 0;
+    cek.forEach(function (c) { simpan[c.id] = c.box.checked; if (c.box.checked) n++; });
+    wrap.querySelector(".di-info").textContent = n + " dari " + cek.length + " bab selesai";
+    wrap.querySelector(".di-bar span").style.width = (100 * n / cek.length) + "%";
+    try { localStorage.setItem(kunci, JSON.stringify(simpan)); } catch (e) {}
+  }
+  cek.forEach(function (c) { c.box.addEventListener("change", perbarui); });
+  perbarui();
+});
+</script>
+```

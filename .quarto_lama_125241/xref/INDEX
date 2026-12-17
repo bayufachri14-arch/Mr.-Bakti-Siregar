@@ -1,0 +1,62 @@
+{
+  "index.qmd": {
+    "index.html": "cd7c5374"
+  },
+  "chapters/bab-1.qmd": {
+    "bab-1.html": "0a14c386"
+  },
+  "chapters/bab-2.qmd": {
+    "bab-2.html": "3c9211a3"
+  },
+  "chapters/bab-3.qmd": {
+    "bab-3.html": "a772c51e"
+  },
+  "references/referensi.qmd": {
+    "referensi.html": "18a45993"
+  },
+  "chapters/P01.qmd": {
+    "P01.html": "4a2a6f93"
+  },
+  "chapters/P02.qmd": {
+    "P02.html": "ddfa6fe9"
+  },
+  "chapters/P03.qmd": {
+    "P03.html": "675734df"
+  },
+  "chapters/P04.qmd": {
+    "P04.html": "fdcab9ab"
+  },
+  "chapters/P05.qmd": {
+    "P05.html": "69df58c5"
+  },
+  "chapters/P09.qmd": {
+    "P09.html": "f38a090c"
+  },
+  "chapters/P10.qmd": {
+    "P10.html": "37efcf26"
+  },
+  "chapters/P11.qmd": {
+    "P11.html": "c5ecee1d"
+  },
+  "chapters/UTS.qmd": {
+    "UTS.html": "245613b3"
+  },
+  "chapters/P08 UTS.qmd": {
+    "P08 UTS.html": "609d971c"
+  },
+  "chapters/P12.qmd": {
+    "P12.html": "6e52bc90"
+  },
+  "chapters/P13.qmd": {
+    "P13.html": "283ba2b1"
+  },
+  "chapters/P14.qmd": {
+    "P14.html": "ad1e5f85"
+  },
+  "chapters/P15.qmd": {
+    "P15.html": "19f463de"
+  },
+  "chapters/P16 UAS.qmd": {
+    "P16 UAS.html": "32f222c7"
+  }
+}

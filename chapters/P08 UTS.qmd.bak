@@ -8,6 +8,9 @@ date: "`r format(Sys.Date(), '%B %d, %Y')`"      # Tanggal otomatis
 ---
 
 
+
+
+
 <div style="text-align:center;">
 
 <img class="zoom-img"
@@ -1149,34 +1152,8 @@ df %>%
 
 Laporan ini memakai judul bagian bernomor dan daftar isi di bagian atas. Setiap grafik punya judul dan label sumbu, setiap tabel diberi nomor dan keterangan, dan kode diberi komentar singkat. File dapat di-*knit* ulang selama file Excel berada di folder yang sama dengan file Rmd.
 
-
 ```{=html}
-<style>
-.btt-box { display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:22px; }
-.btt-robot { width:110px; height:auto; }
-.btt-btn { background:#7f0000; color:#fff !important; text-decoration:none !important;
-  padding:8px 20px; border-radius:999px; font-weight:600; font-size:.85rem;
-  box-shadow:0 4px 10px rgba(110,16,16,.3); }
-.btt-btn:hover { background:#a00000; }
-.btt-badge { background:rgba(127,0,0,.1); color:#5a0a0a; font-size:.72rem; padding:4px 12px; border-radius:999px; }
-.btt-float { position:fixed; right:20px; bottom:20px; z-index:9999; }
-</style>
-<script>
-window.addEventListener("load", function () {
-  var meta = document.querySelector('meta[name="quarto:offset"]');
-  var root = meta ? meta.content : "./";
-  var box = document.createElement("div");
-  box.className = "btt-box";
-  box.innerHTML = '<img class="btt-robot" src="' + root + 'images/robot.png" alt="">' +
-    '<a href="#" class="btt-btn">Kembali ke Atas &#8593;</a>' +
-    '<span class="btt-badge">SDT-11012 &bull; Modul UTS</span>';
-  box.querySelector(".btt-btn").addEventListener("click", function (e) {
-    e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-  var actions = document.querySelector(".toc-actions");
-  if (actions) { actions.insertAdjacentElement("afterend", box); }
-  else { box.classList.add("btt-float"); document.body.appendChild(box); }
-  console.log("btt: terpasang", actions ? "di sidebar" : "melayang");
-});
-</script>
+<script>window.bttModul = "P09";</script>
 ```
+
+{{< include /_btt/btt.qmd >}}

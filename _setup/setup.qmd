@@ -1,0 +1,173 @@
+
+```{r}
+#| include: false
+source("../pdf-widgets.R")
+```
+
+```{r}
+#| label: setup-helper
+#| include: false
+
+library(magrittr)  # menyediakan operator pipa %>% : "hasil kiri diteruskan ke kanan"
+library(plotly)    # paket untuk grafik interaktif
+
+# palet warna isi kotak/boxplot (sama dengan gaya P11: merah dan oranye)
+palet_isi <- c("rgba(179, 0, 0, 0.35)", "rgba(252, 141, 89, 0.5)",
+               "rgba(250, 219, 216, 0.85)", "rgba(139, 0, 0, 0.25)",
+               "rgba(253, 187, 132, 0.6)", "rgba(227, 74, 51, 0.4)")
+
+# qq_panel(): membuat satu QQ-plot (titik data + garis acuan seperti qqline())
+#   x     = data angka yang diperiksa (di ANOVA: residual)
+#   judul = disediakan untuk nama panel
+qq_panel <- function(x, judul = "") {
+  q   <- qqnorm(x, plot.it = FALSE)       # hitung titik QQ saja, tanpa menggambar
+  y25 <- unname(quantile(x, 0.25))        # kuartil 1 data; unname() membuang label "25%"
+  y75 <- unname(quantile(x, 0.75))        # kuartil 3 data
+  b   <- (y75 - y25) / (qnorm(0.75) - qnorm(0.25))  # kemiringan garis acuan
+  a   <- y25 - b * qnorm(0.25)            # titik potong garis acuan
+  xr  <- range(q$x)                       # nilai x terkecil dan terbesar
+  plot_ly() %>%                           # mulai grafik kosong
+    add_markers(x = q$x, y = q$y,         # gambar titik-titik data
+                marker = list(color = "#8B0000", size = 7),  # warna dan ukuran titik
+                hovertemplate = "Teoretis: %{x:.2f}<br>Sampel: %{y:.2f}<extra></extra>") %>%  # teks saat kursor diarahkan
+    add_lines(x = xr, y = a + b * xr,     # gambar garis lurus acuan
+              line = list(color = "#FC8D59", width = 2.5), hoverinfo = "skip") %>%
+    layout(showlegend = FALSE,            # sembunyikan legenda
+           xaxis = list(title = "Kuantil teoretis", showgrid = FALSE, zeroline = FALSE),
+           yaxis = list(title = "Kuantil sampel", showgrid = FALSE, zeroline = FALSE))
+}
+
+# judul_panel(): memberi judul di tengah setiap panel gabungan
+#   fig    = grafik hasil subplot()
+#   labels = daftar judul, urut dari kiri
+#   mb     = margin bawah (diperbesar bila ada legenda di bawah grafik)
+judul_panel <- function(fig, labels, mb = 50) {
+  b <- plotly_build(fig)$x$layout         # ambil informasi tata letak grafik
+  anotasi <- lapply(seq_along(labels), function(i) {  # ulangi untuk setiap judul
+    sfx <- if (i == 1) "" else i          # nama sumbu: xaxis, xaxis2, xaxis3
+    list(text = paste0("<b>", labels[i], "</b>"),     # teks judul dicetak tebal
+         x = mean(b[[paste0("xaxis", sfx)]]$domain),  # posisi tengah panel
+         y = 1.08,                        # sedikit di atas grafik
+         xref = "paper", yref = "paper",  # posisi dihitung terhadap seluruh kanvas
+         xanchor = "center", showarrow = FALSE, font = list(size = 15))
+  })
+  fig %>% layout(annotations = anotasi, margin = list(t = 90, b = mb, l = 60, r = 40))
+}
+
+# box_kelompok(): boxplot + semua titik data untuk setiap kelompok (gaya sama seperti P11)
+#   y, g       = nilai numerik dan penanda kelompok
+#   ylab       = judul sumbu y
+#   judul      = judul grafik (kosongkan bila akan dipakai dalam subplot)
+#   urut       = urutan kelompok di sumbu x
+#   garis_mean = TRUE menggambar garis putus-putus pada rata-rata kelompok
+box_kelompok <- function(y, g, ylab = "", judul = NULL, urut = NULL, garis_mean = TRUE) {
+  g <- factor(g)
+  if (!is.null(urut)) g <- factor(g, levels = urut)
+  fig <- plot_ly()
+  for (i in seq_along(levels(g))) {
+    lv  <- levels(g)[i]
+    fig <- fig %>%
+      add_boxplot(y = y[g == lv], name = lv, boxmean = garis_mean,
+                  boxpoints = "all", jitter = 0.4, pointpos = 0,
+                  fillcolor = palet_isi[(i - 1) %% length(palet_isi) + 1],
+                  line = list(color = "#8B0000"),
+                  marker = list(color = "rgba(0,0,0,0.45)", size = 6))
+  }
+  fig <- fig %>%
+    layout(showlegend = FALSE,
+           xaxis = list(title = "", showgrid = FALSE),
+           yaxis = list(title = ylab, showgrid = FALSE, zeroline = FALSE))
+  if (!is.null(judul)) {
+    fig <- fig %>%
+      layout(title = list(text = paste0("<b>", judul, "</b>"), x = 0.5, xanchor = "center"),
+             margin = list(t = 80, b = 50, l = 70, r = 40))
+  }
+  fig
+}
+
+# kurva_F(): kurva kepadatan distribusi F dengan daerah penolakan dan F hitung
+#   df1, df2 = derajat bebas pembilang dan penyebut
+#   xmax     = batas kanan sumbu x
+#   bawah, atas = nilai kritis bawah dan atas (arsiran daerah penolakan)
+#   f_hit    = nilai F hasil perhitungan (garis tegak)
+kurva_F <- function(df1, df2, xmax = 6, bawah = NULL, atas = NULL, f_hit = NULL) {
+  x <- seq(0.01, xmax, length.out = 500)
+  y <- df(x, df1, df2)                                  # df() = kepadatan distribusi F
+  fig <- plot_ly() %>%
+    add_lines(x = x, y = y, name = "Kepadatan F",
+              line = list(color = "#8B0000", width = 2.5),
+              hovertemplate = "F: %{x:.2f}<br>Kepadatan: %{y:.3f}<extra></extra>")
+  arsir <- function(fig, xs, tampil) {                  # menggambar daerah penolakan
+    if (length(xs) < 2) return(fig)
+    fig %>% add_polygons(x = c(xs[1], xs, xs[length(xs)]),
+                         y = c(0, df(xs, df1, df2), 0),
+                         fillcolor = "rgba(252, 141, 89, 0.55)", line = list(width = 0),
+                         name = "Daerah penolakan H0", legendgroup = "tolak",
+                         showlegend = tampil, hoverinfo = "skip")
+  }
+  tampil <- TRUE
+  if (!is.null(atas))  { fig <- arsir(fig, x[x >= atas], tampil); tampil <- FALSE }
+  if (!is.null(bawah)) { fig <- arsir(fig, x[x <= bawah], tampil) }
+  puncak <- max(y)
+  batas  <- c(bawah, atas)
+  for (i in seq_along(batas)) {                         # garis putus-putus nilai kritis
+    fig <- fig %>%
+      add_segments(x = batas[i], xend = batas[i], y = 0, yend = puncak,
+                   name = "F kritis", legendgroup = "krit", showlegend = (i == 1),
+                   line = list(color = "#B30000", width = 2, dash = "dash"),
+                   hoverinfo = "skip")
+  }
+  if (!is.null(f_hit)) {                                # garis tegak F hitung
+    fig <- fig %>%
+      add_segments(x = f_hit, xend = f_hit, y = 0, yend = puncak, name = "F hitung",
+                   line = list(color = "#2C3E50", width = 3), hoverinfo = "skip")
+  }
+  fig %>%
+    layout(legend = list(orientation = "h", x = 0.5, xanchor = "center", y = -0.2),
+           xaxis = list(title = "F", showgrid = FALSE, zeroline = FALSE),
+           yaxis = list(title = "Kepadatan", showgrid = FALSE, zeroline = FALSE),
+           margin = list(t = 40, b = 90, l = 60, r = 40))
+}
+
+# resid_panel(): plot residual terhadap nilai fitted (untuk memeriksa kesamaan varians)
+resid_panel <- function(fit, res) {
+  plot_ly() %>%
+    add_markers(x = as.numeric(fit), y = as.numeric(res),
+                marker = list(color = "#8B0000", size = 7, opacity = 0.6),
+                hovertemplate = "Fitted: %{x:.2f}<br>Residual: %{y:.2f}<extra></extra>") %>%
+    add_segments(x = min(fit), xend = max(fit), y = 0, yend = 0,
+                 line = list(color = "#B30000", width = 2, dash = "dash"), hoverinfo = "skip") %>%
+    layout(showlegend = FALSE,
+           xaxis = list(title = "Nilai fitted (mean kelompok)", showgrid = FALSE, zeroline = FALSE),
+           yaxis = list(title = "Residual", showgrid = FALSE, zeroline = FALSE))
+}
+
+# plot_tukey(): selang kepercayaan simultan Tukey HSD untuk setiap pasangan
+#   tk     = matriks hasil TukeyHSD(model)$faktor
+#   judul  = judul grafik
+#   tinggi = tinggi grafik (piksel)
+plot_tukey <- function(tk, judul = "", tinggi = 380) {
+  d <- as.data.frame(tk)
+  d$pasangan <- rownames(d)
+  d <- d[order(d$diff), ]
+  d$pasangan <- factor(d$pasangan, levels = d$pasangan)
+  sig <- d$`p adj` <= 0.05
+  plot_ly() %>%
+    add_markers(x = d$diff, y = d$pasangan,
+                error_x = list(type = "data", symmetric = FALSE,
+                               array = d$upr - d$diff, arrayminus = d$diff - d$lwr,
+                               color = "#8B0000"),
+                marker = list(color = ifelse(sig, "#8B0000", "#7F7F7F"), size = 9),
+                customdata = signif(d$`p adj`, 3),
+                hovertemplate = paste0("<b>%{y}</b><br>Selisih: %{x:.2f}",
+                                       "<br>p adj: %{customdata}<extra></extra>")) %>%
+    layout(title = list(text = paste0("<b>", judul, "</b>"), x = 0.5, xanchor = "center"),
+           showlegend = FALSE, height = tinggi,
+           shapes = list(list(type = "line", x0 = 0, x1 = 0, y0 = 0, y1 = 1, yref = "paper",
+                              line = list(color = "#B30000", width = 2, dash = "dash"))),
+           xaxis = list(title = "Selisih mean (95% family-wise CI)", showgrid = FALSE, zeroline = FALSE),
+           yaxis = list(title = "", showgrid = FALSE, categoryorder = "array",
+                        categoryarray = levels(d$pasangan)),
+           margin = list(t = 80, b = 60, l = 170, r = 40))
+}
+```
